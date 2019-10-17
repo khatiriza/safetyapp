@@ -14,6 +14,7 @@ import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.provider.Settings;
 import android.telephony.SmsManager;
 import android.util.Log;
@@ -48,6 +49,10 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
     private static String message = "I";
     private static String phoneNumber = "9808279865";
+    private FloatingActionButton btnSOS;
+
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,12 +66,22 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
 
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+        btnSOS=findViewById(R.id.sos_btn);
 
 
         // Obtain the SupportMapFragment and get notified when the map is ready to be used.
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
+
+
+        btnSOS.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                sendSMS(phoneNumber, message);
+
+            }
+        });
 
 
 
@@ -238,6 +253,10 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
             int id = menuItem.getItemId();
             switch (id){
+                case R.id.navigation_profile:
+                    Toast.makeText(MainActivity.this,"Profile",Toast.LENGTH_SHORT).show();
+                    return true;
+
 
                 case R.id.navigation_tool:
                     Toast.makeText(MainActivity.this,"Setting",Toast.LENGTH_SHORT).show();
@@ -247,9 +266,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                     Toast.makeText(MainActivity.this,"Calling ",Toast.LENGTH_SHORT).show();
                     return true;
 
-                case R.id.navigation_sos:
-                    sendSMS(phoneNumber, message);
-                    return true;
 
 
                 case R.id.navigation_home:

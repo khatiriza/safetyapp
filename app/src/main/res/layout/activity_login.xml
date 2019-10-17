@@ -9,11 +9,26 @@
     android:orientation="vertical">
 
 
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textSize="50sp"
+        android:layout_gravity="center"
+        android:fontFamily=""
+        android:layout_margin="25dp"
+        android:layout_marginBottom="10dp"
+        android:layout_above="@id/imageView"/>
+
+
+
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="match_parent"
         android:layout_height="200dp"
         app:srcCompat="@mipmap/ic_launcher" />
+
 
 
     <EditText
