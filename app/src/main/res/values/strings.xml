@@ -6,4 +6,6 @@
     <string name="title_location_permission">Location Permission</string>
     <string name="title_sms_permission">SMS</string>
     <string name="text_sms_permission">We need sms permission...</string>
+    <string name="open">Open</string>
+    <string name="close">Close</string>
 </resources>

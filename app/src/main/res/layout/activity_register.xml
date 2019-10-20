@@ -5,6 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Register"
+    android:padding="30dp"
+    android:background="#cce6ff"
     >
 
     <ImageView
@@ -93,10 +95,11 @@
 
     <Button
         android:id="@+id/registerBtn"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/conformPasswordEye"
         android:gravity="center"
+        android:background="@drawable/btn_custom"
         android:text="register"
         android:layout_centerInParent="true"
         android:textSize="20sp"
@@ -109,6 +112,7 @@
         android:layout_below="@id/registerBtn"
         android:layout_centerVertical="true"
         android:background="@null"
+        android:layout_margin="50dp"
         android:gravity="center"
         android:text="go to login"
         android:textSize="20sp" />

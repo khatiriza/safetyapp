@@ -4,8 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp"
+    android:padding="10dip"
     tools:context=".Login"
+    android:background="#cce6ff"
     android:orientation="vertical">
 
 
@@ -16,9 +17,8 @@
         android:text="@string/app_name"
         android:textSize="50sp"
         android:layout_gravity="center"
-        android:fontFamily=""
         android:layout_margin="25dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginBottom="20dip"
         android:layout_above="@id/imageView"/>
 
 
@@ -36,8 +36,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
+        android:drawableRight="@drawable/ic_person"
         android:layout_gravity="center"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="5dip"
+        android:layout_marginBottom="20dip"
+        android:singleLine="true"
         android:gravity="center"
         android:hint="email"
         android:text=""
@@ -56,6 +59,9 @@
             android:layout_centerVertical="true"
             android:gravity="center"
             android:hint="password"
+            android:singleLine="true"
+            android:layout_marginBottom="50dp"
+
             android:inputType="textPassword"
             android:textSize="20sp"/>
 
@@ -78,7 +84,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/loginBtn"
-        android:layout_marginTop="100dp"
+        android:layout_marginTop="50dp"
         android:layout_gravity="center"
         android:layout_centerVertical="true"
         android:background="@null"
