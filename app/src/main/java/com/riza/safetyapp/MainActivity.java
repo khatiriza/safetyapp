@@ -63,6 +63,7 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(MainActivity.this, "call", Toast.LENGTH_SHORT).show();
                         break;
                     case R.id.navigation_profile:
+
                         Toast.makeText(MainActivity.this, "profile", Toast.LENGTH_SHORT).show();
                         break;
                     default:
@@ -209,7 +210,9 @@ public class MainActivity extends AppCompatActivity {
 
             switch (id) {
                 case R.id.navigation_profile:
-                    Toast.makeText(MainActivity.this, "Profile", Toast.LENGTH_SHORT).show();
+                    fragment = Profile.newInstance();
+                    loadFragment(fragment);
+//                    Toast.makeText(MainActivity.this, "Profile", Toast.LENGTH_SHORT).show();
                     return true;
 
 

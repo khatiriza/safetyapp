@@ -50,7 +50,6 @@ public class Phone extends Fragment {
         btn_police=view.findViewById(R.id.img_police);
         btn_ambulance=view.findViewById(R.id.img_ambulance);
         btn_fireStation=view.findViewById(R.id.img_firestation);
-        btn_partner=view.findViewById(R.id.person);
         btn_fakeCall=view.findViewById(R.id.img_Fakecall);
         btn_setting=view.findViewById(R.id.img_setting);
 
@@ -69,12 +68,7 @@ public class Phone extends Fragment {
 
             }
         });
-        btn_partner.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
 
-            }
-        });
         btn_fakeCall.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

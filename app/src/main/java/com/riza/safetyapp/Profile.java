@@ -5,16 +5,41 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.StrictMode;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
+
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.HttpUrl;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+
+import static android.content.Context.MODE_PRIVATE;
 
 public class Profile extends Fragment {
-    private EditText name_txt,phone_text,password,email;
+    private EditText name_txt,phone_text,password,email_txt;
     private Button button;
+    private static String url = "https://vexing-bricks.000webhostapp.com/read_user.php";
+    View view;
+
+    public static Profile newInstance(){
+        Profile profile = new Profile();
+        return profile;
+    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -25,26 +50,88 @@ public class Profile extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.activity_profile, container, false);
+        view = inflater.inflate(R.layout.activity_profile, container, false);
         name_txt=view.findViewById(R.id.name_txt);
         phone_text=view.findViewById(R.id.phone_txt);
-        password=view.findViewById(R.id.password_txt);
-        email=view.findViewById(R.id.email_txt);
+        email_txt=view.findViewById(R.id.email_txt);
         button=view.findViewById(R.id.button);
 
+        SharedPreferences preferences = getActivity().getSharedPreferences("Safetyapp", MODE_PRIVATE);
+        final String email = preferences.getString("email", "");
 
-
-
-
+        fetchUser(email);
 
         return view;
-
-
     }
 
+    private void fetchUser(String email){
+        try {
+            StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
+            StrictMode.setThreadPolicy(policy);
+
+            OkHttpClient client = new OkHttpClient();
+
+            HttpUrl.Builder urlBuilder = HttpUrl.parse(url).newBuilder();
+            urlBuilder.addQueryParameter("user_id",email);
+
+            String url = urlBuilder.build().toString();
+
+            Request request = new Request.Builder()
+                    .url(url)
+                    .build();
+
+            client.newCall(request).enqueue(new Callback() {
+                @Override
+                public void onFailure(Call call, IOException e) {
+                    e.printStackTrace();
+                }
+
+                @Override
+                public void onResponse(Call call, final Response response) throws IOException {
+
+                    getActivity().runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+
+                            try {
+                                //txtInfo.setText(response.body().string());
+
+                                try {
+                                    String data = response.body().string();
+
+                                    JSONArray jsonArray = new JSONArray(data);
+                                    JSONObject jsonObject;
+
+                                    jsonObject = jsonArray.getJSONObject(0);
+
+                                    String name = jsonObject.getString("name");
+                                    String email =jsonObject.getString("email");
+                                    String phone =jsonObject.getString("phone");
+
+                                    name_txt.setText(name);
+                                    email_txt.setText(email);
+                                    phone_text.setText(phone);
+
+                                    Toast.makeText(getContext(), "Name: " + name, Toast.LENGTH_SHORT).show();
+
+                                } catch (JSONException e) {
+                                    e.printStackTrace();
+                                }
 
 
+                            } catch (IOException e) {
+                                e.printStackTrace();
+                            }
 
+                        }
+                    });
+                }
 
+                ;
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
+    }
 }

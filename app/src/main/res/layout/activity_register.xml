@@ -98,12 +98,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/conformPasswordEye"
-        android:gravity="center"
+        android:layout_centerVertical="true"
+        android:layout_marginTop="20dp"
         android:background="@drawable/btn_custom"
+        android:gravity="center"
         android:text="register"
-        android:layout_centerInParent="true"
-        android:textSize="20sp"
-        />
+        android:textSize="20sp" />
 
     <Button
         android:id="@+id/loginBtn"
