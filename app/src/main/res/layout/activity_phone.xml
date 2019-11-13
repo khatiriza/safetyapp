@@ -35,7 +35,7 @@
         android:id="@+id/fill"
         android:layout_centerInParent="true"
         android:orientation="horizontal"
-        android:weightSum="3"
+        android:weightSum="2"
         >
 
 
@@ -58,6 +58,31 @@
             android:padding="15dp"
             android:layout_gravity="center"
             android:layout_weight="1"/>
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:id="@+id/fill1"
+        android:layout_below="@id/fill"
+        android:orientation="horizontal"
+        android:weightSum="2"
+
+        >
+
+
+        <ImageButton
+            android:id="@+id/img_Fakecall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_phonecall"
+            android:padding="15dp"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            />
+
         <ImageButton
             android:id="@+id/img_firestation"
             android:layout_width="wrap_content"
@@ -67,35 +92,19 @@
             android:layout_gravity="center"
             android:layout_weight="1"/>
 
-    </LinearLayout>
 
-    <LinearLayout
-        android:layout_height="wrap_content"
+
+
+    </LinearLayout>
+    <Button
+        android:id="@+id/setting_btn"
+        android:layout_alignParentBottom="true"
         android:layout_width="match_parent"
-        android:id="@+id/fill1"
-        android:layout_below="@id/fill"
-        android:orientation="vertical"
-        >
-
-
-        <ImageButton
-            android:id="@+id/img_Fakecall"
-            android:layout_width="125dp"
-            android:layout_height="wrap_content"
-            android:src="@drawable/ic_phonecall"
-            android:padding="15dp"
-            android:layout_gravity="center"
-            />
-        <Button
-            android:id="@+id/setting_btn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="50dp"
-            android:background="@drawable/btn_custom"
-            android:gravity="center"
-            android:text="Setting"
-            android:textSize="20sp"/>
-
-    </LinearLayout>
+        android:layout_height="50dp"
+        android:layout_margin="60dp"
+        android:background="@drawable/btn_custom"
+        android:gravity="center"
+        android:text="Setting"
+        android:textSize="20sp"/>
 
 </RelativeLayout>

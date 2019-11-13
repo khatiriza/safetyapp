@@ -20,6 +20,11 @@
         android:icon="@drawable/ic_share"
         android:title="share"/>
 
+    <item
+        android:id="@+id/navigation_logout"
+        android:icon="@drawable/ic_exit"
+        android:title="Exit"/>
+
 
 
 

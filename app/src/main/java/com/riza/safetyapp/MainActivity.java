@@ -57,14 +57,23 @@ public class MainActivity extends AppCompatActivity {
                 int id = item.getItemId();
                 switch (id) {
                     case R.id.navigation_home:
-                        Toast.makeText(MainActivity.this, "home", Toast.LENGTH_SHORT).show();
-                        break;
-                    case R.id.navigation_call:
-                        Toast.makeText(MainActivity.this, "call", Toast.LENGTH_SHORT).show();
+
+                        //Toast.makeText(MainActivity.this, "home", Toast.LENGTH_SHORT).show();
                         break;
                     case R.id.navigation_profile:
-
                         Toast.makeText(MainActivity.this, "profile", Toast.LENGTH_SHORT).show();
+                        break;
+                    case R.id.navigation_setting:
+
+                        Toast.makeText(MainActivity.this, "setting", Toast.LENGTH_SHORT).show();
+                        break;
+                    case R.id.navigation_share:
+
+                        Toast.makeText(MainActivity.this, "share", Toast.LENGTH_SHORT).show();
+                        break;
+                    case R.id.navigation_logout:
+
+                        Toast.makeText(MainActivity.this, "logout", Toast.LENGTH_SHORT).show();
                         break;
                     default:
                         return true;
