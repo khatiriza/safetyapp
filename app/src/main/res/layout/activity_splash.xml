@@ -35,7 +35,7 @@
         android:layout_gravity="center"
         android:textSize="15sp"
         android:textStyle="italic"
-        android:text="Never walk alone"
+        android:text="Never feel alone"
         android:gravity="center"/>
 
 </LinearLayout>

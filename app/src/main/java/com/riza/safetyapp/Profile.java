@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import org.json.JSONArray;
@@ -31,7 +32,8 @@ import okhttp3.Response;
 import static android.content.Context.MODE_PRIVATE;
 
 public class Profile extends Fragment {
-    private EditText name_txt,phone_text,password,email_txt;
+    private EditText name_txt,phone_text,email_txt;
+    private ImageView imageView3;
     private Button button;
     private static String url = "https://vexing-bricks.000webhostapp.com/read_user.php";
     View view;
@@ -52,6 +54,7 @@ public class Profile extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         view = inflater.inflate(R.layout.activity_profile, container, false);
         name_txt=view.findViewById(R.id.name_txt);
+        imageView3=view.findViewById(R.id.imageView3);
         phone_text=view.findViewById(R.id.phone_txt);
         email_txt=view.findViewById(R.id.email_txt);
         button=view.findViewById(R.id.button);

@@ -10,7 +10,9 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.Toast;
 
 public class Phone extends Fragment {
 
@@ -46,12 +48,21 @@ public class Phone extends Fragment {
         btn_fireStation=view.findViewById(R.id.img_firestation);
         btn_fakeCall=view.findViewById(R.id.img_Fakecall);
 
+        btn_police.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(getContext(), "Police", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        
+
 
 
         btn_ambulance.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                Toast.makeText(getContext(), "Helloo", Toast.LENGTH_SHORT).show();
             }
         });
 

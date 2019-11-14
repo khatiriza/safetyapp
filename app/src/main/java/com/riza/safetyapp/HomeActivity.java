@@ -32,6 +32,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -51,9 +54,13 @@ public class HomeActivity extends Fragment {
 
     double longitude = 0;
     double latitude = 0;
+    private RelativeLayout rlDisplay;
+    private LinearLayout llDisplay;
+    private TextView textview;
+    private Button btnRetry;
     public static final int MY_PERMISSIONS_REQUEST_LOCATION = 99;
     // The BroadcastReceiver used to listen from broadcasts from the service.
-    private MyReceiver myReceiver;
+//    private MyReceiver myReceiver;
 
     private SupportMapFragment mapFragment;
     private FusedLocationProviderClient mFusedLocationClient;
@@ -62,29 +69,29 @@ public class HomeActivity extends Fragment {
     private FloatingActionButton locationFAB;
     GoogleMap map;
 
-    // Tracks the bound state of the service.
-    private boolean mBound = false;
-
-
-    // A reference to the service used to get location updates.
-    private LocationUpdatesService mService = null;
-
-    // Monitors the state of the connection to the service.
-    private final ServiceConnection mServiceConnection = new ServiceConnection() {
-
-        @Override
-        public void onServiceConnected(ComponentName name, IBinder service) {
-            LocationUpdatesService.LocalBinder binder = (LocationUpdatesService.LocalBinder) service;
-            mService = binder.getService();
-            mBound = true;
-        }
-
-        @Override
-        public void onServiceDisconnected(ComponentName name) {
-            mService = null;
-            mBound = false;
-        }
-    };
+//    // Tracks the bound state of the service.
+//    private boolean mBound = false;
+//
+//
+//    // A reference to the service used to get location updates.
+//    private LocationUpdatesService mService = null;
+//
+//    // Monitors the state of the connection to the service.
+//    private final ServiceConnection mServiceConnection = new ServiceConnection() {
+//
+//        @Override
+//        public void onServiceConnected(ComponentName name, IBinder service) {
+//            LocationUpdatesService.LocalBinder binder = (LocationUpdatesService.LocalBinder) service;
+//            mService = binder.getService();
+//            mBound = true;
+//        }
+//
+//        @Override
+//        public void onServiceDisconnected(ComponentName name) {
+//            mService = null;
+//            mBound = false;
+//        }
+//    };
 
 
     public static HomeActivity newInstance() {
@@ -96,7 +103,7 @@ public class HomeActivity extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        myReceiver = new MyReceiver();
+//        myReceiver = new MyReceiver();
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(getActivity());
 
     }
@@ -105,6 +112,20 @@ public class HomeActivity extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.activity_home, container, false);
+        rlDisplay=view.findViewById(R.id.rlDisplay);
+        llDisplay=view.findViewById(R.id.llDisplay);
+        textview=view.findViewById(R.id.textView);
+        btnRetry=view.findViewById(R.id.btnRetry);
+        //check internet connection
+        checkInternet();
+
+        btnRetry.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                checkInternet();
+            }
+        });
+
         locationFAB = view.findViewById(R.id.locationBtn);
 
         locationFAB.setOnClickListener(new View.OnClickListener() {
@@ -124,48 +145,60 @@ public class HomeActivity extends Fragment {
         return view;
     }
 
-    @Override
-    public void onStart() {
-        super.onStart();
+    private void checkInternet(){
+        if(Utility.isDeviceOnline(getActivity())){
+            rlDisplay.setVisibility(View.VISIBLE);
+            llDisplay.setVisibility(View.GONE);
 
-
-        mService.requestLocationUpdates();
-
-
-//                mService.removeLocationUpdates();
-
-
-        // Bind to the service. If the service is in foreground mode, this signals to the service
-        // that since this activity is in the foreground, the service can exit foreground mode.
-        getActivity().bindService(new Intent(getContext(), LocationUpdatesService.class), mServiceConnection,
-                Context.BIND_AUTO_CREATE);
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        LocalBroadcastManager.getInstance(getContext()).registerReceiver(myReceiver,
-                new IntentFilter(LocationUpdatesService.ACTION_BROADCAST));
-    }
-
-
-    @Override
-    public void onPause() {
-        LocalBroadcastManager.getInstance(getContext()).unregisterReceiver(myReceiver);
-        super.onPause();
-    }
-
-    @Override
-    public void onStop() {
-        if (mBound) {
-            // Unbind from the service. This signals to the service that this activity is no longer
-            // in the foreground, and the service can respond by promoting itself to a foreground
-            // service.
-            getActivity().unbindService(mServiceConnection);
-            mBound = false;
         }
-        super.onStop();
+        else{
+            llDisplay.setVisibility(View.VISIBLE);
+            rlDisplay.setVisibility(View.GONE);
+        }
     }
+
+//    @Override
+//    public void onStart() {
+//        super.onStart();
+//
+//
+//        mService.requestLocationUpdates();
+//
+//
+////                mService.removeLocationUpdates();
+//
+//
+//        // Bind to the service. If the service is in foreground mode, this signals to the service
+//        // that since this activity is in the foreground, the service can exit foreground mode.
+//        getActivity().bindService(new Intent(getContext(), LocationUpdatesService.class), mServiceConnection,
+//                Context.BIND_AUTO_CREATE);
+//    }
+
+//    @Override
+//    public void onResume() {
+//        super.onResume();
+//        LocalBroadcastManager.getInstance(getContext()).registerReceiver(myReceiver,
+//                new IntentFilter(LocationUpdatesService.ACTION_BROADCAST));
+//    }
+
+
+//    @Override
+//    public void onPause() {
+//        LocalBroadcastManager.getInstance(getContext()).unregisterReceiver(myReceiver);
+//        super.onPause();
+//    }
+
+//    @Override
+//    public void onStop() {
+//        if (mBound) {
+//            // Unbind from the service. This signals to the service that this activity is no longer
+//            // in the foreground, and the service can respond by promoting itself to a foreground
+//            // service.
+//            getActivity().unbindService(mServiceConnection);
+//            mBound = false;
+//        }
+//        super.onStop();
+//    }
 
     private void fetchAndShowLocation(GoogleMap googleMap) {
         map = googleMap;

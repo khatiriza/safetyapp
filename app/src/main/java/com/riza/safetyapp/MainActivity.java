@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
 
 
     private static String message = "I";
-    private static String phoneNumber = "9808279865";
+    private static String phoneNumber = "9846779788";
     private FloatingActionButton btnSOS;
 
 
@@ -50,6 +50,8 @@ public class MainActivity extends AppCompatActivity {
         mToggle.syncState();
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         navigationView = findViewById(R.id.navigationView);
+
+
 
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
@@ -96,7 +98,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 sendSMS(phoneNumber, message);
 
-            }
+        }
         });
 
         // opening home activity
@@ -226,7 +228,8 @@ public class MainActivity extends AppCompatActivity {
 
 
                 case R.id.navigation_tool:
-                    Toast.makeText(MainActivity.this, "Setting", Toast.LENGTH_SHORT).show();
+                    fragment = Settings.newInstance();
+                    loadFragment(fragment);
                     return true;
 
                 case R.id.navigation_call:
