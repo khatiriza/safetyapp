@@ -46,11 +46,12 @@ import com.google.android.gms.maps.MapView;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
-public class HomeActivity extends Fragment {
+public class HomeActivity extends AppCompatActivity implements OnMapReadyCallback{
 
     double longitude = 0;
     double latitude = 0;
@@ -68,6 +69,9 @@ public class HomeActivity extends Fragment {
     private LatLng latLng;
     private FloatingActionButton locationFAB;
     GoogleMap map;
+    private GoogleMap mMap;
+
+
 
 //    // Tracks the bound state of the service.
 //    private boolean mBound = false;
@@ -94,28 +98,15 @@ public class HomeActivity extends Fragment {
 //    };
 
 
-    public static HomeActivity newInstance() {
-        HomeActivity homeActivity = new HomeActivity();
-        return homeActivity;
-    }
-
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        myReceiver = new MyReceiver();
-        mFusedLocationClient = LocationServices.getFusedLocationProviderClient(getActivity());
+        setContentView(R.layout.activity_home);
+        rlDisplay = findViewById(R.id.rlDisplay);
+        llDisplay = findViewById(R.id.llDisplay);
+        textview = findViewById(R.id.textView);
+        btnRetry = findViewById(R.id.btnRetry);
 
-    }
-
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.activity_home, container, false);
-        rlDisplay=view.findViewById(R.id.rlDisplay);
-        llDisplay=view.findViewById(R.id.llDisplay);
-        textview=view.findViewById(R.id.textView);
-        btnRetry=view.findViewById(R.id.btnRetry);
         //check internet connection
         checkInternet();
 
@@ -123,10 +114,11 @@ public class HomeActivity extends Fragment {
             @Override
             public void onClick(View v) {
                 checkInternet();
+                Toast.makeText(HomeActivity.this, "No Internet Connection", Toast.LENGTH_SHORT).show();
             }
         });
 
-        locationFAB = view.findViewById(R.id.locationBtn);
+        locationFAB = findViewById(R.id.locationBtn);
 
         locationFAB.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -134,76 +126,91 @@ public class HomeActivity extends Fragment {
                 fetchAndShowLocation(map);
             }
         });
-
-        mapFragment = (SupportMapFragment) getChildFragmentManager().findFragmentById(R.id.map);
-        mapFragment.getMapAsync(new OnMapReadyCallback() {
-            @Override
-            public void onMapReady(GoogleMap googleMap) {
-                fetchAndShowLocation(googleMap);
-            }
-        });
-        return view;
+// Obtain the SupportMapFragment and get notified when the map is ready to be used.
+        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.map);
+        mapFragment.getMapAsync(this);
     }
 
+
     private void checkInternet(){
-        if(Utility.isDeviceOnline(getActivity())){
+        if(Utility.isDeviceOnline(getApplicationContext())){
             rlDisplay.setVisibility(View.VISIBLE);
             llDisplay.setVisibility(View.GONE);
 
-        }
-        else{
+        } else{
             llDisplay.setVisibility(View.VISIBLE);
             rlDisplay.setVisibility(View.GONE);
         }
+        mFusedLocationClient = LocationServices.getFusedLocationProviderClient(HomeActivity.this);
+
     }
 
-//    @Override
-//    public void onStart() {
-//        super.onStart();
-//
-//
-//        mService.requestLocationUpdates();
-//
-//
-////                mService.removeLocationUpdates();
-//
-//
-//        // Bind to the service. If the service is in foreground mode, this signals to the service
-//        // that since this activity is in the foreground, the service can exit foreground mode.
-//        getActivity().bindService(new Intent(getContext(), LocationUpdatesService.class), mServiceConnection,
-//                Context.BIND_AUTO_CREATE);
-//    }
-
-//    @Override
-//    public void onResume() {
-//        super.onResume();
-//        LocalBroadcastManager.getInstance(getContext()).registerReceiver(myReceiver,
-//                new IntentFilter(LocationUpdatesService.ACTION_BROADCAST));
-//    }
+    @Override
+    public void onStart() {
+        super.onStart();
+        checkLocationPermission();
+    }
 
 
-//    @Override
-//    public void onPause() {
-//        LocalBroadcastManager.getInstance(getContext()).unregisterReceiver(myReceiver);
-//        super.onPause();
-//    }
+    public boolean checkLocationPermission() {
+        if (ContextCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
 
-//    @Override
-//    public void onStop() {
-//        if (mBound) {
-//            // Unbind from the service. This signals to the service that this activity is no longer
-//            // in the foreground, and the service can respond by promoting itself to a foreground
-//            // service.
-//            getActivity().unbindService(mServiceConnection);
-//            mBound = false;
-//        }
-//        super.onStop();
-//    }
+            // Should we show an explanation?
+            if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+                    Manifest.permission.ACCESS_FINE_LOCATION)) {
+
+                // Show an explanation to the user *asynchronously* -- don't block
+                // this thread waiting for the user's response! After the user
+                // sees the explanation, try again to request the permission.
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.title_location_permission)
+                        .setMessage(R.string.text_location_permission)
+                        .setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialogInterface, int i) {
+                                //Prompt the user once explanation has been shown
+                                ActivityCompat.requestPermissions(HomeActivity.this,
+                                        new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                                        MY_PERMISSIONS_REQUEST_LOCATION);
+                            }
+                        })
+                        .create()
+                        .show();
+
+
+            } else {
+                // No explanation needed, we can request the permission.
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                        MY_PERMISSIONS_REQUEST_LOCATION);
+            }
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+
 
     private void fetchAndShowLocation(GoogleMap googleMap) {
-        map = googleMap;
+        mMap = googleMap;
+
+
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            // TODO: Consider calling
+            //    ActivityCompat#requestPermissions
+            // here to request the missing permissions, and then overriding
+            //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
+            //                                          int[] grantResults)
+            // to handle the case where the user grants the permission. See the documentation
+            // for ActivityCompat#requestPermissions for more details.
+            checkLocationPermission();
+        }
         mFusedLocationClient.getLastLocation()
-                .addOnSuccessListener(getActivity(), new OnSuccessListener<Location>() {
+                .addOnSuccessListener(this, new OnSuccessListener<Location>() {
                     @Override
                     public void onSuccess(Location location) {
                         // Got last known location. In some rare situations this can be null.
@@ -231,11 +238,10 @@ public class HomeActivity extends Fragment {
                             // This will be displayed on taping the marker
                             markerOptions.title("You are currently here!");
 
-                            map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));
-                            map.addMarker(markerOptions);
-
+                            mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));
+                            mMap.addMarker(markerOptions);
                         } else {
-                            Toast.makeText(getContext(), "Please enable location.", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getApplicationContext(), "Please enable location.", Toast.LENGTH_LONG).show();
                             openLocationSettings();
                         }
                     }
@@ -251,6 +257,11 @@ public class HomeActivity extends Fragment {
         startActivity(intent);
     }
 
+    @Override
+    public void onMapReady(GoogleMap googleMap) {
+        fetchAndShowLocation(googleMap);
+    }
+
     /**
      * Receiver for broadcasts sent by {@link LocationUpdatesService}.
      */
@@ -259,7 +270,7 @@ public class HomeActivity extends Fragment {
         public void onReceive(Context context, Intent intent) {
             Location location = intent.getParcelableExtra(LocationUpdatesService.EXTRA_LOCATION);
             if (location != null) {
-                Toast.makeText(getContext(), Utils.getLocationText(location),
+                Toast.makeText(HomeActivity.this, Utils.getLocationText(location),
                         Toast.LENGTH_SHORT).show();
             }
         }

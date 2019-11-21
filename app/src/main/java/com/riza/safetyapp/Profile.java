@@ -31,14 +31,14 @@ import okhttp3.Response;
 
 import static android.content.Context.MODE_PRIVATE;
 
-public class Profile extends Fragment {
-    private EditText name_txt,phone_text,email_txt;
+public class Profile extends AppCompatActivity {
+    private EditText name_txt, phone_text, email_txt;
     private ImageView imageView3;
     private Button button;
     private static String url = "https://vexing-bricks.000webhostapp.com/read_user.php";
     View view;
 
-    public static Profile newInstance(){
+    public static Profile newInstance() {
         Profile profile = new Profile();
         return profile;
     }
@@ -46,28 +46,22 @@ public class Profile extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_profile);
+        name_txt = findViewById(R.id.name_txt);
+        imageView3 = findViewById(R.id.imageView3);
+        phone_text = findViewById(R.id.phone_txt);
+        email_txt = findViewById(R.id.email_txt);
+        button = findViewById(R.id.button);
 
-    }
-
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        view = inflater.inflate(R.layout.activity_profile, container, false);
-        name_txt=view.findViewById(R.id.name_txt);
-        imageView3=view.findViewById(R.id.imageView3);
-        phone_text=view.findViewById(R.id.phone_txt);
-        email_txt=view.findViewById(R.id.email_txt);
-        button=view.findViewById(R.id.button);
-
-        SharedPreferences preferences = getActivity().getSharedPreferences("Safetyapp", MODE_PRIVATE);
+        SharedPreferences preferences = Profile.this.getSharedPreferences("Safetyapp", MODE_PRIVATE);
         final String email = preferences.getString("email", "");
 
         fetchUser(email);
 
-        return view;
+
     }
 
-    private void fetchUser(String email){
+    private void fetchUser(String email) {
         try {
             StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
             StrictMode.setThreadPolicy(policy);
@@ -75,7 +69,7 @@ public class Profile extends Fragment {
             OkHttpClient client = new OkHttpClient();
 
             HttpUrl.Builder urlBuilder = HttpUrl.parse(url).newBuilder();
-            urlBuilder.addQueryParameter("user_id",email);
+            urlBuilder.addQueryParameter("user_id", email);
 
             String url = urlBuilder.build().toString();
 
@@ -92,7 +86,7 @@ public class Profile extends Fragment {
                 @Override
                 public void onResponse(Call call, final Response response) throws IOException {
 
-                    getActivity().runOnUiThread(new Runnable() {
+                    Profile.this.runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
 
@@ -108,14 +102,14 @@ public class Profile extends Fragment {
                                     jsonObject = jsonArray.getJSONObject(0);
 
                                     String name = jsonObject.getString("name");
-                                    String email =jsonObject.getString("email");
-                                    String phone =jsonObject.getString("phone");
+                                    String email = jsonObject.getString("email");
+                                    String phone = jsonObject.getString("phone");
 
                                     name_txt.setText(name);
                                     email_txt.setText(email);
                                     phone_text.setText(phone);
 
-                                    Toast.makeText(getContext(), "Name: " + name, Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(Profile.this, "Name: " + name, Toast.LENGTH_SHORT).show();
 
                                 } catch (JSONException e) {
                                     e.printStackTrace();
@@ -138,3 +132,5 @@ public class Profile extends Fragment {
 
     }
 }
+
+

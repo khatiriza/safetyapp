@@ -26,25 +26,26 @@
         >
 
 
-        <ImageButton
-            android:id="@+id/img_police"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:padding="15dp"
-            android:text="police"
-            android:src="@drawable/ic_siren"
-            android:layout_weight="1"
+        <Button
+        android:id="@+id/img_police"
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:text="Police"
+        android:padding="15dp"
+        android:layout_marginRight="15dp"
+        android:layout_marginLeft="15dp"
+        android:layout_gravity="center"
+        android:layout_weight="1" />
 
-            />
 
-
-        <ImageButton
+        <Button
             android:id="@+id/img_ambulance"
-            android:layout_width="wrap_content"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:src="@drawable/ic_ambulance"
+            android:text="Ambulance"
             android:padding="15dp"
+            android:layout_marginRight="15dp"
+            android:layout_marginLeft="15dp"
             android:layout_gravity="center"
             android:layout_weight="1"/>
 
@@ -61,25 +62,32 @@
 
         >
 
-
-        <ImageButton
-            android:id="@+id/img_Fakecall"
-            android:layout_width="wrap_content"
+        <Button
+            android:id="@+id/img_fireStation"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:src="@drawable/ic_phonecall"
+            android:text="FireStation"
             android:padding="15dp"
+            android:layout_marginRight="15dp"
+            android:layout_marginLeft="15dp"
             android:layout_gravity="center"
-            android:layout_weight="1"
-            />
+            android:layout_weight="1" />
 
-        <ImageButton
-            android:id="@+id/img_firestation"
-            android:layout_width="wrap_content"
+
+        <Button
+            android:id="@+id/img_fakeCall"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:src="@drawable/ic_fire_station"
+            android:text="FakeCall"
             android:padding="15dp"
+            android:layout_marginRight="15dp"
+            android:layout_marginLeft="15dp"
             android:layout_gravity="center"
             android:layout_weight="1"/>
+
+
+
+
 
 
 

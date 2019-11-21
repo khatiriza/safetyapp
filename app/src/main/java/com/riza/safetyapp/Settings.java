@@ -16,44 +16,43 @@ import android.widget.EditText;
 
 import okhttp3.internal.cache.DiskLruCache;
 
-public class Settings extends Fragment {
+public class Settings extends AppCompatActivity {
 
-    View view;
-    EditText FirstNum,SecondNum,ThirdNum,FourthNum;
+
+    EditText FirstNum, SecondNum, ThirdNum, FourthNum;
     Button btnSave;
+    String FirstNumber;
+    String SecondNumber;
+    String ThirdNumber;
+    String FourthNumber;
 
-    public static Fragment newInstance() {
-        Settings settings=new Settings();
-        return settings;
-    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings);
+        FirstNum = findViewById(R.id.firstNum);
+        SecondNum = findViewById(R.id.secondNum);
+        ThirdNum = findViewById(R.id.thirdNum);
+        FourthNum = findViewById(R.id.fourNum);
+        btnSave = findViewById(R.id.btnAdd);
+
+        SharedPreferences.Editor editor = Settings.this.getSharedPreferences("SafetyApp", Context.MODE_PRIVATE).edit();
+        editor.putString("firstNum", FirstNumber);
+        editor.apply();
+
+        SharedPreferences.Editor editor1 = Settings.this.getSharedPreferences("SafetyApp", Context.MODE_PRIVATE).edit();
+        editor1.putString("secondNum", SecondNumber);
+        editor1.apply();
+
+        SharedPreferences.Editor editor2 = Settings.this.getSharedPreferences("SafetyApp", Context.MODE_PRIVATE).edit();
+        editor2.putString("thirdNum", ThirdNumber);
+        editor2.apply();
+
+        SharedPreferences.Editor editor3 = Settings.this.getSharedPreferences("SafetyApp", Context.MODE_PRIVATE).edit();
+        editor3.putString("fourNum", FourthNumber);
+        editor3.apply();
 
     }
 
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.activity_settings, container, false);
-        FirstNum=view.findViewById(R.id.firstNum);
-        SecondNum=view.findViewById(R.id.secondNum);
-        ThirdNum=view.findViewById(R.id.thirdNum);
-        FourthNum=view.findViewById(R.id.fourNum);
-        btnSave=view.findViewById(R.id.btnAdd);
-
-//        SharedPreferences.Editor editor=getContext().getSharedPreferences("SafetyApp", Context.MODE_PRIVATE).edit();
-//        editor.putString("firstNum",FirstNum);
-
-
-
-
-
-//        SharedPreferences preferences1=getActivity().getSharedPreferences("SecondNum",Context.MODE_PRIVATE);
-//        SharedPreferences preferences2=getActivity().getSharedPreferences("ThirdNum",Context.MODE_PRIVATE);
-//        SharedPreferences preferences3=getActivity().getSharedPreferences("FourthNum",Context.MODE_PRIVATE);
-
-        return view;
-    }
 }

@@ -2,9 +2,12 @@ package com.riza.safetyapp;
 
 import android.Manifest;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.location.Location;
 import android.os.Bundle;
 import android.telephony.SmsManager;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
@@ -19,12 +22,20 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements OnMapReadyCallback {
 
 
     private DrawerLayout mDrawerLayout;
@@ -33,6 +44,15 @@ public class MainActivity extends AppCompatActivity {
     public static final int MY_PERMISSIONS_REQUEST_LOCATION = 99;
     public static final int MY_PERMISSIONS_REQUEST_SEND_SMS = 97;
     private static final String TAG = "MainActivity";
+
+    double longitude = 0;
+    double latitude = 0;
+    private SupportMapFragment mapFragment;
+    private FusedLocationProviderClient mFusedLocationClient;
+    //    private Location location;
+    private LatLng latLng;
+    private FloatingActionButton locationFAB;
+    private GoogleMap mMap;
 
 
     private static String message = "I";
@@ -46,10 +66,28 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         mDrawerLayout = findViewById(R.id.drawer);
         mToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.open, R.string.close);
+        mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         mDrawerLayout.addDrawerListener(mToggle);
         mToggle.syncState();
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         navigationView = findViewById(R.id.navigationView);
+
+        // Obtain the SupportMapFragment and get notified when the map is ready to be used.
+        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.map);
+        mapFragment.getMapAsync(MainActivity.this);
+
+//        locationFAB = findViewById(R.id.locationBtn);
+//
+//        locationFAB.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                fetchAndShowLocation(mMap);
+//            }
+//        });
+
+
+
 
 
 
@@ -89,7 +127,7 @@ public class MainActivity extends AppCompatActivity {
 
 
         BottomNavigationView navigation = findViewById(R.id.navigation);
-        navigation.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
+//        navigation.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
 
 
         btnSOS = findViewById(R.id.sos_btn);
@@ -101,8 +139,8 @@ public class MainActivity extends AppCompatActivity {
         }
         });
 
-        // opening home activity
-        loadFragment(HomeActivity.newInstance());
+//        // opening home activity
+//        loadFragment(HomeActivity.newInstance());
 
     }
 
@@ -167,6 +205,61 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void fetchAndShowLocation(GoogleMap googleMap) {
+        mMap = googleMap;
+
+
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            // TODO: Consider calling
+            //    ActivityCompat#requestPermissions
+            // here to request the missing permissions, and then overriding
+            //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
+            //                                          int[] grantResults)
+            // to handle the case where the user grants the permission. See the documentation
+            // for ActivityCompat#requestPermissions for more details.
+            checkLocationPermission();
+        }
+        mFusedLocationClient.getLastLocation()
+                .addOnSuccessListener(this, new OnSuccessListener<Location>() {
+                    @Override
+                    public void onSuccess(Location location) {
+                        // Got last known location. In some rare situations this can be null.
+                        if (location != null) {
+                            latitude = location.getLatitude();
+                            longitude = location.getLongitude();
+                            latLng = new LatLng(latitude, longitude);
+                            Log.i("TAG", "onMapReady: latlng: " + latLng.toString());
+                            // zoom level recommended
+                            // 1: World
+                            // 5: Landmass/continent
+                            // 10: City
+                            // 15: Streets
+                            // 20: Buildings
+                            float zoomLevel = 15.0f; //This goes up to 21
+
+
+                            // Creating a marker
+                            MarkerOptions markerOptions = new MarkerOptions();
+
+                            // Setting the position for the marker
+                            markerOptions.position(latLng);
+
+                            // Setting the title for the marker.
+                            // This will be displayed on taping the marker
+                            markerOptions.title("You are currently here!");
+
+                            mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));
+                            mMap.addMarker(markerOptions);
+                        } else {
+                            Toast.makeText(getApplicationContext(), "Please enable location.", Toast.LENGTH_LONG).show();
+//                            openLocationSettings();
+                        }
+                    }
+                });
+
+    }
+
+
     public boolean checkSMSPermission() {
         if (ContextCompat.checkSelfPermission(this,
                 Manifest.permission.SEND_SMS)
@@ -210,52 +303,44 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private BottomNavigationView.OnNavigationItemSelectedListener mOnNavigationItemSelectedListener
-            = new BottomNavigationView.OnNavigationItemSelectedListener() {
-
-        @Override
-        public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
-            int id = menuItem.getItemId();
-
-            Fragment fragment;
-
-            switch (id) {
-                case R.id.navigation_profile:
-                    fragment = Profile.newInstance();
-                    loadFragment(fragment);
-//                    Toast.makeText(MainActivity.this, "Profile", Toast.LENGTH_SHORT).show();
-                    return true;
-
-
-                case R.id.navigation_tool:
-                    fragment = Settings.newInstance();
-                    loadFragment(fragment);
-                    return true;
-
-                case R.id.navigation_call:
-
-                    fragment = Phone.newInstance();
-                    loadFragment(fragment);
-                    return true;
-
-
-                case R.id.navigation_home:
-                    fragment = HomeActivity.newInstance();
-                    loadFragment(fragment);
-                    return true;
-            }
-
-            return false;
-        }
-    };
-
-    private void loadFragment(Fragment fragment) {
-        // load fragment
-        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        transaction.replace(R.id.frame_container, fragment);
-        transaction.addToBackStack(null);
-        transaction.commit();
-    }
+//    private BottomNavigationView.OnNavigationItemSelectedListener mOnNavigationItemSelectedListener
+//            = new BottomNavigationView.OnNavigationItemSelectedListener() {
+//
+//        @Override
+//        public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
+//            int id = menuItem.getItemId();
+//
+//            Fragment fragment;
+//
+//            switch (id) {
+//                case R.id.navigation_profile:
+//                    fragment = Profile.newInstance();
+//                    loadFragment(fragment);
+////                    Toast.makeText(MainActivity.this, "Profile", Toast.LENGTH_SHORT).show();
+//                    return true;
+//
+//
+//                case R.id.navigation_tool:
+//                    fragment = Settings.newInstance();
+//                    loadFragment(fragment);
+//                    return true;
+//
+//                case R.id.navigation_call:
+//
+//                    fragment = Phone.newInstance();
+//                    loadFragment(fragment);
+//                    return true;
+//
+//
+//                case R.id.navigation_home:
+//                    fragment = HomeActivity.newInstance();
+//                    loadFragment(fragment);
+//                    return true;
+//            }
+//
+//            return false;
+//        }
+//    };
 
     public void sendSMS(String phoneNo, String msg) {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
@@ -280,4 +365,8 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    public void onMapReady(GoogleMap googleMap) {
+        fetchAndShowLocation(googleMap);
+    }
 }

@@ -2,6 +2,7 @@ package com.riza.safetyapp;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import android.content.Intent;
@@ -14,12 +15,11 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
-public class Phone extends Fragment {
+public class Phone extends AppCompatActivity {
 
-    private ImageButton btn_police;
-    private ImageButton btn_ambulance;
-    private ImageButton btn_fireStation;
-    private ImageButton btn_fakeCall;
+    private Button btn_police,btn_ambulance,btn_fireStation,btn_fakeCall;
+
+
 
     private String policeNum = "100";
 
@@ -35,34 +35,30 @@ public class Phone extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-    }
+        setContentView(R.layout.activity_phone);
+        btn_police=findViewById(R.id.img_police);
+        btn_ambulance=findViewById(R.id.img_ambulance);
+        btn_fireStation=findViewById(R.id.img_fireStation);
+        btn_fakeCall=findViewById(R.id.img_fakeCall);
 
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.activity_phone,container , false);
-
-
-        btn_police=view.findViewById(R.id.img_police);
-        btn_ambulance=view.findViewById(R.id.img_ambulance);
-        btn_fireStation=view.findViewById(R.id.img_firestation);
-        btn_fakeCall=view.findViewById(R.id.img_Fakecall);
+        System.out.println("on create view method");
 
         btn_police.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(getContext(), "Police", Toast.LENGTH_SHORT).show();
+                System.out.println("button click action");
+                Toast.makeText(Phone.this, "Police", Toast.LENGTH_SHORT).show();
             }
         });
 
-        
+
 
 
 
         btn_ambulance.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(getContext(), "Helloo", Toast.LENGTH_SHORT).show();
+                Toast.makeText(Phone.this, "Helloo", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -80,12 +76,15 @@ public class Phone extends Fragment {
             }
         });
 
-        return view;
     }
 
     private void makeCall(String phoneNumber){
         Intent intent = new Intent(Intent.ACTION_DIAL);
         intent.setData(Uri.parse("tel:" + phoneNumber));
-        getActivity().startActivity(intent);
+        startActivity(intent);
     }
+
 }
+
+
+
