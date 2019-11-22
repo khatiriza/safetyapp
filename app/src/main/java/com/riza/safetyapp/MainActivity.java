@@ -77,15 +77,23 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                 .findFragmentById(R.id.map);
         mapFragment.getMapAsync(MainActivity.this);
 
-//        locationFAB = findViewById(R.id.locationBtn);
-//
-//        locationFAB.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                fetchAndShowLocation(mMap);
-//            }
-//        });
+        locationFAB = findViewById(R.id.locationBtn);
 
+        locationFAB.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                fetchAndShowLocation(mMap);
+            }
+        });
+
+        btnSOS = findViewById(R.id.sos_btn);
+        btnSOS.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+//                sendSMS(phoneNumber, message);
+                Toast.makeText(MainActivity.this, "Clicked", Toast.LENGTH_SHORT).show();
+            }
+        });
 
 
 
@@ -96,23 +104,23 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
                 switch (id) {
-                    case R.id.navigation_home:
 
-                        //Toast.makeText(MainActivity.this, "home", Toast.LENGTH_SHORT).show();
-                        break;
                     case R.id.navigation_profile:
                         Toast.makeText(MainActivity.this, "profile", Toast.LENGTH_SHORT).show();
+                        Intent profileIntent =new Intent(MainActivity.this,Profile.class);
+                        startActivity(profileIntent);
                         break;
                     case R.id.navigation_setting:
-
                         Toast.makeText(MainActivity.this, "setting", Toast.LENGTH_SHORT).show();
+                        Intent settingIntent = new Intent(MainActivity.this,Settings.class);
+                        startActivity(settingIntent);
                         break;
-                    case R.id.navigation_share:
-
-                        Toast.makeText(MainActivity.this, "share", Toast.LENGTH_SHORT).show();
+                    case R.id.navigation_phone:
+                        Toast.makeText(MainActivity.this, "Phone", Toast.LENGTH_SHORT).show();
+                        Intent phoneIntent=new Intent(MainActivity.this,Phone.class);
+                        startActivity(phoneIntent);
                         break;
                     case R.id.navigation_logout:
-
                         Toast.makeText(MainActivity.this, "logout", Toast.LENGTH_SHORT).show();
                         break;
                     default:
@@ -126,18 +134,11 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         });
 
 
-        BottomNavigationView navigation = findViewById(R.id.navigation);
-//        navigation.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
-
-
-        btnSOS = findViewById(R.id.sos_btn);
-        btnSOS.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                sendSMS(phoneNumber, message);
-
-        }
-        });
+//        BottomNavigationView navigation = findViewById(R.id.navigation);
+////        navigation.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
+//
+//
+        
 
 //        // opening home activity
 //        loadFragment(HomeActivity.newInstance());
@@ -301,46 +302,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             return true;
         }
     }
-
-
-//    private BottomNavigationView.OnNavigationItemSelectedListener mOnNavigationItemSelectedListener
-//            = new BottomNavigationView.OnNavigationItemSelectedListener() {
-//
-//        @Override
-//        public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
-//            int id = menuItem.getItemId();
-//
-//            Fragment fragment;
-//
-//            switch (id) {
-//                case R.id.navigation_profile:
-//                    fragment = Profile.newInstance();
-//                    loadFragment(fragment);
-////                    Toast.makeText(MainActivity.this, "Profile", Toast.LENGTH_SHORT).show();
-//                    return true;
-//
-//
-//                case R.id.navigation_tool:
-//                    fragment = Settings.newInstance();
-//                    loadFragment(fragment);
-//                    return true;
-//
-//                case R.id.navigation_call:
-//
-//                    fragment = Phone.newInstance();
-//                    loadFragment(fragment);
-//                    return true;
-//
-//
-//                case R.id.navigation_home:
-//                    fragment = HomeActivity.newInstance();
-//                    loadFragment(fragment);
-//                    return true;
-//            }
-//
-//            return false;
-//        }
-//    };
 
     public void sendSMS(String phoneNo, String msg) {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {

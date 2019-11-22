@@ -52,31 +52,45 @@
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/sos_btn"
-        android:layout_width="200dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentBottom="true"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginBottom="70dp"
+        android:layout_margin="20dp"
         android:background="@color/colorAccent"
         android:src="@drawable/ic_sos"
-        app:elevation="100dp"></com.google.android.material.floatingactionbutton.FloatingActionButton>
+        app:elevation="100dp"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true"
+        app:layout_constraintVertical_bias="0.176"></com.google.android.material.floatingactionbutton.FloatingActionButton>
 
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/navigation"
-        android:layout_width="match_parent"
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/locationBtn"
+        android:background="#e6e6ff"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:background="@color/colorPrimary"
-        android:foreground="?attr/selectableItemBackground"
-        app:itemBackground="@color/colorPrimary"
-        app:itemIconTint="@android:color/background_light"
-        app:itemTextColor="@android:color/white"
-        app:menu="@menu/bottom_navigation" />
+        android:layout_gravity="top|end"
+        android:layout_marginTop="90dp"
+        android:layout_marginRight="20dp"
+        android:src="@drawable/ic_location"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true"
+        app:layout_constraintVertical_bias="0.176">
+
+    </com.google.android.material.floatingactionbutton.FloatingActionButton>
+
+<!--    <com.google.android.material.bottomnavigation.BottomNavigationView-->
+<!--        android:id="@+id/navigation"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="bottom"-->
+<!--        android:background="@color/colorPrimary"-->
+<!--        android:foreground="?attr/selectableItemBackground"-->
+<!--        app:itemBackground="@color/colorPrimary"-->
+<!--        app:itemIconTint="@android:color/background_light"-->
+<!--        app:itemTextColor="@android:color/white"-->
+<!--        app:menu="@menu/bottom_navigation" />-->
 
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

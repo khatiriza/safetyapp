@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import okhttp3.internal.cache.DiskLruCache;
 
@@ -37,22 +38,37 @@ public class Settings extends AppCompatActivity {
         FourthNum = findViewById(R.id.fourNum);
         btnSave = findViewById(R.id.btnAdd);
 
+        btnSave.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                FirstNumber=FirstNum.getText().toString().trim();
+                SecondNumber=SecondNum.getText().toString().trim();
+                ThirdNumber=ThirdNum.getText().toString().trim();
+                FourthNumber=FourthNum.getText().toString().trim();
+
+                if (FirstNumber.isEmpty() || SecondNumber.isEmpty()|| ThirdNumber.isEmpty() || FourthNumber.isEmpty()){
+                    storeNumOnShredPrefs();
+                }
+                else{
+                    Toast.makeText(Settings.this, "Please enter contact number!", Toast.LENGTH_SHORT).show();
+                }
+
+            }
+        });
+
+    }
+
+
+    private void storeNumOnShredPrefs(){
         SharedPreferences.Editor editor = Settings.this.getSharedPreferences("SafetyApp", Context.MODE_PRIVATE).edit();
         editor.putString("firstNum", FirstNumber);
+
+        editor.putString("secondNum", SecondNumber);
+
+        editor.putString("thirdNum", ThirdNumber);
+
+        editor.putString("fourNum", FourthNumber);
         editor.apply();
-
-        SharedPreferences.Editor editor1 = Settings.this.getSharedPreferences("SafetyApp", Context.MODE_PRIVATE).edit();
-        editor1.putString("secondNum", SecondNumber);
-        editor1.apply();
-
-        SharedPreferences.Editor editor2 = Settings.this.getSharedPreferences("SafetyApp", Context.MODE_PRIVATE).edit();
-        editor2.putString("thirdNum", ThirdNumber);
-        editor2.apply();
-
-        SharedPreferences.Editor editor3 = Settings.this.getSharedPreferences("SafetyApp", Context.MODE_PRIVATE).edit();
-        editor3.putString("fourNum", FourthNumber);
-        editor3.apply();
-
     }
 
 }
