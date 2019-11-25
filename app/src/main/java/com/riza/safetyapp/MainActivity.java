@@ -3,6 +3,7 @@ package com.riza.safetyapp;
 import android.Manifest;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Bundle;
@@ -19,8 +20,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -31,7 +30,6 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 
@@ -110,10 +108,10 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                         Intent profileIntent =new Intent(MainActivity.this,Profile.class);
                         startActivity(profileIntent);
                         break;
-                    case R.id.navigation_setting:
+                    case R.id.navigation_favourite:
                         Toast.makeText(MainActivity.this, "setting", Toast.LENGTH_SHORT).show();
-                        Intent settingIntent = new Intent(MainActivity.this,Settings.class);
-                        startActivity(settingIntent);
+                        Intent favIntent = new Intent(MainActivity.this,Favourite.class);
+                        startActivity(favIntent);
                         break;
                     case R.id.navigation_phone:
                         Toast.makeText(MainActivity.this, "Phone", Toast.LENGTH_SHORT).show();
@@ -122,6 +120,11 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                         break;
                     case R.id.navigation_logout:
                         Toast.makeText(MainActivity.this, "logout", Toast.LENGTH_SHORT).show();
+                        SharedPreferences.Editor editor=MainActivity.this.getSharedPreferences("Safety app",MODE_PRIVATE).edit();
+                        editor.clear();
+                        editor.commit();
+                        startActivity(new Intent(MainActivity.this,Login.class));
+                        finish();
                         break;
                     default:
                         return true;

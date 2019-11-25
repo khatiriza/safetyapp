@@ -29,10 +29,15 @@
         android:hint="name"
         android:layout_below="@+id/logo"
         android:text=""
+        android:background="@drawable/et_styles"
+        android:padding="10dp"
         android:textSize="20sp" />
 
     <EditText
         android:id="@+id/email"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/et_styles"
+        android:padding="10dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/name"
@@ -50,6 +55,9 @@
         android:layout_below="@id/email"
         android:layout_centerVertical="true"
         android:gravity="center"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/et_styles"
+        android:padding="10dp"
         android:inputType="number"
         android:text=""
         android:hint="mobile number"
@@ -69,6 +77,9 @@
             android:layout_centerVertical="true"
             android:gravity="center"
             android:hint="password"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/et_styles"
+            android:padding="10dp"
             android:inputType="textPassword"
             android:textSize="20sp" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -87,6 +98,9 @@
             android:layout_below="@id/password"
             android:layout_centerVertical="true"
             android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/et_styles"
+            android:padding="10dp"
             android:hint="conform password"
             android:inputType="textPassword"
             android:textSize="20sp" />

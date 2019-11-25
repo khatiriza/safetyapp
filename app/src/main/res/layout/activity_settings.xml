@@ -12,16 +12,26 @@
         android:id="@+id/firstNum"
         android:hint="First Number"
         android:text=""
+        android:gravity="center"
+        android:layout_marginTop="20dp"
+        android:padding="10dp"
+        android:ems="10"
+        android:background="@drawable/et_styles"
         android:inputType="number"
         android:layout_height="wrap_content"
-        android:layout_width="150dp"
+        android:layout_width="match_parent"
         android:layout_gravity="center"/>
 
     <EditText
         android:id="@+id/secondNum"
         android:hint="Second Number"
         android:text=""
-        android:layout_width="150dp"
+        android:ems="10"
+        android:gravity="center"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/et_styles"
+        android:layout_width="match_parent"
+        android:padding="10dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:inputType="number" />
@@ -31,23 +41,36 @@
         android:inputType="number"
         android:hint="Third Number"
         android:text=""
-        android:layout_width="150dp"
+        android:ems="10"
+        android:gravity="center"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/et_styles"
+        android:layout_width="match_parent"
+        android:padding="10dp"
+        android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_height="wrap_content"/>
+      />
     <EditText
         android:id="@+id/fourNum"
         android:hint="Fourth Number"
         android:text=""
-        android:inputType="number"
-        android:layout_width="150dp"
+        android:gravity="center"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/et_styles"
+        android:layout_width="match_parent"
+        android:padding="10dp"
+        android:ems="10"
+        android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_height="wrap_content"/>
+        android:inputType="number"/>
 
     <Button
         android:id="@+id/btnAdd"
         android:text="Save"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/btn_custom"
         android:layout_gravity="center"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="wrap_content"/>
 
 </LinearLayout>

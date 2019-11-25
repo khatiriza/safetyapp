@@ -38,7 +38,9 @@
         android:layout_centerVertical="true"
         android:drawableRight="@drawable/ic_person"
         android:layout_gravity="center"
-        android:layout_marginTop="5dip"
+        android:layout_marginTop="20dip"
+        android:padding="10dp"
+        android:background="@drawable/et_styles"
         android:layout_marginBottom="20dip"
         android:singleLine="true"
         android:gravity="center"
@@ -59,6 +61,7 @@
             android:layout_centerVertical="true"
             android:gravity="center"
             android:hint="password"
+            android:background="@drawable/et_styles"
             android:singleLine="true"
             android:layout_marginBottom="50dp"
 

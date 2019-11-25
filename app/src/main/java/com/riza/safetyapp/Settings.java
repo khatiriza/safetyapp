@@ -22,10 +22,10 @@ public class Settings extends AppCompatActivity {
 
     EditText FirstNum, SecondNum, ThirdNum, FourthNum;
     Button btnSave;
-    String FirstNumber;
-    String SecondNumber;
-    String ThirdNumber;
-    String FourthNumber;
+    String FirstNumber = "";
+    String SecondNumber = "";
+    String ThirdNumber = "";
+    String FourthNumber = "";
 
 
     @Override
@@ -46,12 +46,14 @@ public class Settings extends AppCompatActivity {
                 ThirdNumber=ThirdNum.getText().toString().trim();
                 FourthNumber=FourthNum.getText().toString().trim();
 
-                if (FirstNumber.isEmpty() || SecondNumber.isEmpty()|| ThirdNumber.isEmpty() || FourthNumber.isEmpty()){
-                    storeNumOnShredPrefs();
-                }
-                else{
-                    Toast.makeText(Settings.this, "Please enter contact number!", Toast.LENGTH_SHORT).show();
-                }
+//                if (FirstNumber.isEmpty() || !SecondNumber.isEmpty()|| !ThirdNumber.isEmpty() || !FourthNumber.isEmpty()){
+//                    storeNumOnShredPrefs();
+//                }
+//                else{
+//                    Toast.makeText(Settings.this, "Please enter contact number!", Toast.LENGTH_SHORT).show();
+//                }
+                storeNumOnShredPrefs();
+
 
             }
         });
@@ -67,8 +69,11 @@ public class Settings extends AppCompatActivity {
 
         editor.putString("thirdNum", ThirdNumber);
 
-        editor.putString("fourNum", FourthNumber);
+        editor.putString("fourthNum", FourthNumber);
         editor.apply();
+
+     Toast.makeText(this, "" + FirstNumber + " " + SecondNumber, Toast.LENGTH_SHORT).show();
+
     }
 
 }

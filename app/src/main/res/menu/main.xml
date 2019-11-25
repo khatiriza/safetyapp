@@ -6,9 +6,9 @@
         android:icon="@drawable/ic_account"
         android:title="My account"/>
     <item
-        android:id="@+id/navigation_setting"
-        android:icon="@drawable/ic_settings"
-        android:title="Setting"/>
+        android:id="@+id/navigation_favourite"
+        android:icon="@drawable/ic_favorite"
+        android:title="Favourites"/>
 
     <item
         android:id="@+id/navigation_phone"

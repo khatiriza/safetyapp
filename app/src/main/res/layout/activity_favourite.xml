@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Favourite">
+
+    <RelativeLayout
+        android:id="@+id/noFavRL"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/noFavTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="You have no favourites."/>
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add"
+            android:id="@+id/addFavBtn"
+            android:layout_below="@id/noFavTV"
+            android:layout_centerHorizontal="true"
+            android:layout_margin="20dp"
+            />
+
+    </RelativeLayout>
+    <LinearLayout
+        android:id="@+id/favLL"
+        android:visibility="visible"
+        android:layout_width="match_parent"
+        android:gravity="center"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/number1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="phone"
+            android:background="@drawable/et_styles"
+            android:gravity="center"
+            android:hint="First Number"
+            android:padding="10dp"
+            android:clickable="true"
+            android:layout_marginTop="20dp" />
+        <TextView
+            android:id="@+id/number2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/et_styles"
+            android:inputType="phone"
+            android:gravity="center"
+            android:clickable="true"
+            android:padding="10dp"
+            android:hint="Second Number"
+            android:layout_marginTop="20dp"/>
+        <TextView
+            android:id="@+id/number3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="phone"
+            android:gravity="center"
+            android:padding="10dp"
+            android:background="@drawable/et_styles"
+            android:hint="Third Number"
+            android:layout_marginTop="20dp"/>
+        <TextView
+            android:id="@+id/number4"
+            android:hint="Fourth Number"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="phone"
+            android:background="@drawable/et_styles"
+            android:padding="10dp"
+            android:gravity="center"
+            android:layout_marginTop="20dp"/>
+
+
+        <Button
+            android:id="@+id/favBtn"
+            android:text="Edit"
+            android:layout_margin="20dp"
+            android:layout_gravity="center"
+            android:layout_width="100dp"
+            android:background="@drawable/btn_custom"
+            android:layout_height="wrap_content"/>
+
+
+
+    </LinearLayout>
+
+</RelativeLayout>
