@@ -10,7 +10,6 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 public class Favourite extends AppCompatActivity {
 
@@ -18,6 +17,11 @@ public class Favourite extends AppCompatActivity {
     private Button favBtn,addFavBtn;
     private RelativeLayout noFabRL;
     private LinearLayout favLL;
+    String FirstNum;
+    String SecondNum;
+    String ThirdNum;
+    String FourthNum;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,14 +41,22 @@ public class Favourite extends AppCompatActivity {
         addFavBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(Favourite.this, Settings.class));
+                Intent intent = new Intent(Favourite.this, EditFavourite.class);
+                intent.putExtra("isEdit", false);
+                startActivity(intent);
             }
         });
 
         favBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(Favourite.this,Settings.class));
+                        Intent intent = new Intent(Favourite.this, EditFavourite.class);
+                        intent.putExtra("firstNum", FirstNum);
+                        intent.putExtra("secondNum", SecondNum);
+                        intent.putExtra("thirdNum", ThirdNum);
+                        intent.putExtra("fourthNum", FourthNum);
+                        intent.putExtra("isEdit", true);
+                        startActivity(intent);
 
             }
         });
@@ -56,29 +68,28 @@ public class Favourite extends AppCompatActivity {
     private void fetchFavContacts(){
 
         SharedPreferences preferences = getSharedPreferences("SafetyApp", MODE_PRIVATE);
-        final String firstNum = preferences.getString("firstNum", "");
-        final String secondNum = preferences.getString("secondNum", "");
-        final String thirdNum = preferences.getString("thirdNum", "");
-        final String fourthNum = preferences.getString("fourthNum", "");
-
-        FirstContact.setText(firstNum);
-        SecondContact.setText(secondNum);
-        ThirdContact.setText(thirdNum);
-        FourthContact.setText(fourthNum);
+        FirstNum = preferences.getString("firstNum", "");
+        SecondNum = preferences.getString("secondNum", "");
+        ThirdNum = preferences.getString("thirdNum", "");
+        FourthNum = preferences.getString("fourthNum", "");
 
 
 //          Toast.makeText(this, "" + firstNum + " " + secondNum, Toast.LENGTH_SHORT).show();
 
 
-        if(firstNum.isEmpty() && secondNum.isEmpty() && thirdNum.isEmpty() && fourthNum.isEmpty()){
+        if(FirstNum.isEmpty() && SecondNum.isEmpty() && ThirdNum.isEmpty() && FourthNum.isEmpty()){
 
             noFabRL.setVisibility(View.VISIBLE);
             favLL.setVisibility(View.GONE);
-
-
         } else {
             noFabRL.setVisibility(View.GONE);
             favLL.setVisibility(View.VISIBLE);
+            FirstContact.setText(FirstNum);
+            SecondContact.setText(SecondNum);
+            ThirdContact.setText(ThirdNum);
+            FourthContact.setText(FourthNum);
+
+
         }
     }
 }

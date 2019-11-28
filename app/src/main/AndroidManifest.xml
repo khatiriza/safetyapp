@@ -17,9 +17,14 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Favourite" />
-        <activity android:name=".Editing" />
-        <activity android:name=".Settings" />
+        <activity
+        android:name=".Favourite"
+        android:parentActivityName=".HomeActivity" >
+       </activity>
+        <activity
+            android:name=".EditFavourite"
+            android:parentActivityName=".Favourite" >
+        </activity>
         <activity android:name=".Profile" />
         <activity android:name=".HomeActivity" />
         <activity
