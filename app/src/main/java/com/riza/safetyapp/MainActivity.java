@@ -54,7 +54,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
 
     private static String message = "I";
-    private static String phoneNumber = "9846779788";
     private FloatingActionButton btnSOS;
 
 
@@ -88,8 +87,22 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         btnSOS.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-//                sendSMS(phoneNumber, message);
-                Toast.makeText(MainActivity.this, "Clicked", Toast.LENGTH_SHORT).show();
+
+                SharedPreferences preferences = getSharedPreferences("SafetyApp", MODE_PRIVATE);
+                String FirstNum = preferences.getString("firstNum", "");
+                String SecondNum = preferences.getString("secondNum", "");
+                String ThirdNum = preferences.getString("thirdNum", "");
+                String FourthNum = preferences.getString("fourthNum", "");
+
+                if(!FirstNum.isEmpty()) {
+                    sendSMS(FirstNum, message);
+                }if(!SecondNum.isEmpty()) {
+                    sendSMS(SecondNum, message);
+                }if(!ThirdNum.isEmpty()) {
+                    sendSMS(ThirdNum, message);
+                }if(!FourthNum.isEmpty()) {
+                    sendSMS(FourthNum, message);
+                }
             }
         });
 
