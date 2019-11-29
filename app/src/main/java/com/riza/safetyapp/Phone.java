@@ -3,9 +3,12 @@ package com.riza.safetyapp;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -22,6 +25,8 @@ public class Phone extends AppCompatActivity {
 
 
     private String policeNum = "100";
+    private String ambulanceNum="102";
+    private String firestationNum="101";
 
 
 
@@ -46,7 +51,7 @@ public class Phone extends AppCompatActivity {
         btn_police.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                System.out.println("button click action");
+                makeCall(policeNum);
                 Toast.makeText(Phone.this, "Police", Toast.LENGTH_SHORT).show();
             }
         });
@@ -55,16 +60,22 @@ public class Phone extends AppCompatActivity {
 
 
 
+
+
         btn_ambulance.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(Phone.this, "Helloo", Toast.LENGTH_SHORT).show();
+                makeCall(ambulanceNum);
+                Toast.makeText(Phone.this, "Ambulance", Toast.LENGTH_SHORT).show();
+
             }
         });
 
         btn_fireStation.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                makeCall(firestationNum);
+                Toast.makeText(Phone.this,"Fire Brigade",Toast.LENGTH_SHORT).show();
 
             }
         });
@@ -72,17 +83,25 @@ public class Phone extends AppCompatActivity {
         btn_fakeCall.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                Intent fakeIntent= new Intent(Phone.this,FakeCall.class);
+                startActivity(fakeIntent);
 
             }
         });
 
     }
 
+
     private void makeCall(String phoneNumber){
-        Intent intent = new Intent(Intent.ACTION_DIAL);
+        Intent intent = new Intent(Intent.ACTION_CALL);
         intent.setData(Uri.parse("tel:" + phoneNumber));
+        if (ActivityCompat.checkSelfPermission(Phone.this,
+                Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
         startActivity(intent);
     }
+
 
 }
 

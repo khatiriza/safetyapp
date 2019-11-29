@@ -28,6 +28,8 @@
         <activity android:name=".Profile" />
         <activity android:name=".HomeActivity" />
         <activity
+            android:name=".Phone"/>
+        <activity
             android:name=".Register"
             android:parentActivityName=".MainActivity"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" />

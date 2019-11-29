@@ -264,7 +264,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                             // Setting the title for the marker.
                             // This will be displayed on taping the marker
                             markerOptions.title("You are currently here!");
-
+                            mMap.clear();
                             mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));
                             mMap.addMarker(markerOptions);
                         } else {
