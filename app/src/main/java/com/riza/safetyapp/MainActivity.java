@@ -36,6 +36,8 @@ import com.google.android.material.navigation.NavigationView;
 public class MainActivity extends AppCompatActivity implements OnMapReadyCallback {
 
 
+
+    private FloatingActionButton fab,fab_police,fab_ambulance,fab_firestation,fab_call;
     private DrawerLayout mDrawerLayout;
     private ActionBarDrawerToggle mToggle;
     private NavigationView navigationView;
@@ -68,6 +70,24 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         mToggle.syncState();
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         navigationView = findViewById(R.id.navigationView);
+
+        FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fabPhone);
+        fab_police = (FloatingActionButton) findViewById(R.id.fab1);
+        fab_ambulance = (FloatingActionButton) findViewById(R.id.fab2);
+        fab_firestation = (FloatingActionButton) findViewById(R.id.fab3);
+        fab_call=(FloatingActionButton) findViewById(R.id.fab4);
+        fab.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(!isFABOpen){
+                    showFABMenu();
+                }else{
+                    closeFABMenu();
+                }
+            }
+        });
+
+
 
         // Obtain the SupportMapFragment and get notified when the map is ready to be used.
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
@@ -160,6 +180,23 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 //        loadFragment(HomeActivity.newInstance());
 
     }
+    private void showFABMenu(){
+        boolean isFABOpen = true;
+        fab_police.animate().translationY(-getResources().getDimension(R.dimen.standard_55));
+        fab_ambulance.animate().translationY(-getResources().getDimension(R.dimen.standard_105));
+        fab_firestation.animate().translationY(-getResources().getDimension(R.dimen.standard_155));
+        fab_call.animate().translationY(-getResources().getDimension(R.dimen.standard_200));
+    }
+
+    private void closeFABMenu(){
+        boolean isFABOpen=false;
+        fab_police.animate().translationY(0);
+        fab_ambulance.animate().translationY(0);
+        fab_firestation.animate().translationY(0);
+        fab_call.animate().translationY(0);
+
+    }
+
 
 
     @Override

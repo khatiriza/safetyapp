@@ -83,8 +83,6 @@ public class Phone extends AppCompatActivity {
         btn_fakeCall.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent fakeIntent= new Intent(Phone.this,FakeCall.class);
-                startActivity(fakeIntent);
 
             }
         });
