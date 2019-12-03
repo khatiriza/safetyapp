@@ -55,8 +55,12 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     private GoogleMap mMap;
 
 
-    private static String message = "I";
+    private static String message = "Need Your Help.I'm in danger.Contact me ASAP!";
     private FloatingActionButton btnSOS;
+
+    private boolean isRotate;
+
+
 
 
     @Override
@@ -72,18 +76,18 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         navigationView = findViewById(R.id.navigationView);
 
         FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fabPhone);
-        fab_police = (FloatingActionButton) findViewById(R.id.fab1);
-        fab_ambulance = (FloatingActionButton) findViewById(R.id.fab2);
-        fab_firestation = (FloatingActionButton) findViewById(R.id.fab3);
-        fab_call=(FloatingActionButton) findViewById(R.id.fab4);
+        fab_police = (FloatingActionButton) findViewById(R.id.fab_police);
+        fab_ambulance = (FloatingActionButton) findViewById(R.id.fab_ambulance);
+        fab_firestation = (FloatingActionButton) findViewById(R.id.fab_firebirgde);
+        fab_call=(FloatingActionButton) findViewById(R.id.fab_call);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(!isFABOpen){
-                    showFABMenu();
-                }else{
-                    closeFABMenu();
+                isRotate=ViewAnimation.rotateFab(view,!isRotate);
+                if(isRotate){
+//                    ViewAnimation.showIn();
                 }
+
             }
         });
 
@@ -180,22 +184,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 //        loadFragment(HomeActivity.newInstance());
 
     }
-    private void showFABMenu(){
-        boolean isFABOpen = true;
-        fab_police.animate().translationY(-getResources().getDimension(R.dimen.standard_55));
-        fab_ambulance.animate().translationY(-getResources().getDimension(R.dimen.standard_105));
-        fab_firestation.animate().translationY(-getResources().getDimension(R.dimen.standard_155));
-        fab_call.animate().translationY(-getResources().getDimension(R.dimen.standard_200));
-    }
 
-    private void closeFABMenu(){
-        boolean isFABOpen=false;
-        fab_police.animate().translationY(0);
-        fab_ambulance.animate().translationY(0);
-        fab_firestation.animate().translationY(0);
-        fab_call.animate().translationY(0);
-
-    }
 
 
 
@@ -369,12 +358,21 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         }
         try {
             SmsManager smsManager = SmsManager.getDefault();
-            smsManager.sendTextMessage(phoneNo, null, msg, null, null);
-            Toast.makeText(getApplicationContext(), "Message Sent",
-                    Toast.LENGTH_LONG).show();
+            msg = msg + "My Location is -latitude: " + latitude + " longitude: " + longitude;
+//            smsManager.sendTextMessage(phoneNo, null, msg, null, null);
+            Toast.makeText(getApplicationContext(), "msg: " + msg, Toast.LENGTH_LONG).show();
+            if (latitude == 0.0) {
+                Toast.makeText(getApplicationContext(), "Currently gps has not found your location....", Toast.LENGTH_LONG).show();
+            }
+
+        else {
+            Toast.makeText(getApplicationContext(), "GPS is currently off...", Toast.LENGTH_LONG).show();
+        }
+        //message sending
+
+
         } catch (Exception ex) {
-            Toast.makeText(getApplicationContext(), ex.getMessage().toString(),
-                    Toast.LENGTH_LONG).show();
+            Toast.makeText(getApplicationContext(), ex.getMessage().toString(), Toast.LENGTH_LONG).show();
             ex.printStackTrace();
         }
     }
