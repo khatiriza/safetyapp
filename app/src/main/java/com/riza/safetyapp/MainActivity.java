@@ -6,11 +6,14 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.location.Location;
+import android.net.Uri;
 import android.os.Bundle;
 import android.telephony.SmsManager;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -59,8 +62,11 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     private FloatingActionButton btnSOS;
 
     private boolean isRotate;
+    private Animation fab_open,fab_close;
 
-
+    private String policeNum = "100";
+    private String ambulanceNum="102";
+    private String firestationNum="101";
 
 
     @Override
@@ -75,21 +81,81 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         navigationView = findViewById(R.id.navigationView);
 
+        SharedPreferences preferences = getSharedPreferences("Safetyapp", MODE_PRIVATE);
+        final String FirstNumber = preferences.getString("firstNum", "");
+        final String SecondNumber = preferences.getString("secondNum", "");
+        final String ThirdNumber = preferences.getString("thirdNum", "");
+        final String FourthNumber = preferences.getString("fourthNum", "");
+
+
         FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fabPhone);
         fab_police = (FloatingActionButton) findViewById(R.id.fab_police);
         fab_ambulance = (FloatingActionButton) findViewById(R.id.fab_ambulance);
         fab_firestation = (FloatingActionButton) findViewById(R.id.fab_firebirgde);
+        fab_close = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.close);
+        fab_open = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.open);
         fab_call=(FloatingActionButton) findViewById(R.id.fab_call);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 isRotate=ViewAnimation.rotateFab(view,!isRotate);
                 if(isRotate){
-//                    ViewAnimation.showIn();
+                   fab_police.setClickable(true);
+                   fab_ambulance.setClickable(true);
+                   fab_firestation.setClickable(true);
+                   fab_call.setClickable(true);
+                   fab_police.startAnimation(fab_open);
+                   fab_ambulance.startAnimation(fab_open);
+                   fab_firestation.startAnimation(fab_open);
+                   fab_call.startAnimation(fab_open);
+
+
+                }
+                else{
+                    fab_police.setClickable(false);
+                    fab_ambulance.setClickable(false);
+                    fab_firestation.setClickable(false);
+                    fab_call.setClickable(false);
+                    fab_police.startAnimation(fab_close);
+                    fab_ambulance.startAnimation(fab_close);
+                    fab_firestation.startAnimation(fab_close);
+                    fab_call.startAnimation(fab_close);
+
                 }
 
             }
         });
+
+        // fab buttons
+
+        fab_police.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+             Toast.makeText(MainActivity.this,"Police",Toast.LENGTH_SHORT).show();
+             makeCall(policeNum);
+            }
+        });
+        fab_ambulance.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(MainActivity.this,"Ambulance",Toast.LENGTH_SHORT).show();
+                makeCall(ambulanceNum);
+            }
+        });
+        fab_firestation.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(MainActivity.this,"Firesatation",Toast.LENGTH_SHORT).show();
+                makeCall(firestationNum);
+            }
+        });
+        fab_call.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(MainActivity.this,"Call",Toast.LENGTH_SHORT).show();
+            }
+        });
+
 
 
 
@@ -145,7 +211,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                         Intent profileIntent =new Intent(MainActivity.this,Profile.class);
                         startActivity(profileIntent);
                         break;
-                    case R.id.navigation_favourite:
+                    case R.id.navigation_favorite:
                         Toast.makeText(MainActivity.this, "setting", Toast.LENGTH_SHORT).show();
                         Intent favIntent = new Intent(MainActivity.this,Favourite.class);
                         startActivity(favIntent);
@@ -203,6 +269,16 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         super.onStart();
         checkLocationPermission();
         checkSMSPermission();
+    }
+
+    private void makeCall(String phoneNumber){
+        Intent intent = new Intent(Intent.ACTION_CALL);
+        intent.setData(Uri.parse("tel:" + phoneNumber));
+        if (ActivityCompat.checkSelfPermission(MainActivity.this,
+                Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        startActivity(intent);
     }
 
 

@@ -6,13 +6,13 @@
         android:icon="@drawable/ic_account"
         android:title="My account"/>
     <item
-        android:id="@+id/navigation_favourite"
+        android:id="@+id/navigation_favorite"
         android:icon="@drawable/ic_favorite"
-        android:title="Favourites"/>
+        android:title="Favorites"/>
 
     <item
         android:id="@+id/navigation_phone"
-        android:icon="@drawable/ic_call"
+        android:icon="@drawable/ic_calling"
         android:title="Phone"/>
 
     <item
