@@ -9,6 +9,7 @@
     tools:context=".MainActivity">
 
 
+
     <RelativeLayout
         android:id="@+id/rlDisplay"
         android:layout_height="match_parent"
@@ -21,27 +22,7 @@
 
         </fragment>
 
-        <androidx.drawerlayout.widget.DrawerLayout
-            android:id="@+id/drawer"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fitsSystemWindows="true"
-            tools:openDrawer="start">
 
-            <com.google.android.material.navigation.NavigationView
-                android:id="@+id/navigationView"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_gravity="start"
-                android:fitsSystemWindows="true"
-                app:headerLayout="@layout/header_view"
-                app:menu="@menu/main">
-
-
-            </com.google.android.material.navigation.NavigationView>
-
-
-        </androidx.drawerlayout.widget.DrawerLayout>
 
 
     </RelativeLayout>
@@ -136,6 +117,29 @@
         app:layout_constraintVertical_bias="0.176">
 
     </com.google.android.material.floatingactionbutton.FloatingActionButton>
+
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+
+        tools:openDrawer="start">
+
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/navigationView"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:fitsSystemWindows="true"
+            app:headerLayout="@layout/header_view"
+            app:menu="@menu/main">
+
+
+        </com.google.android.material.navigation.NavigationView>
+
+
+    </androidx.drawerlayout.widget.DrawerLayout>
 
 
 

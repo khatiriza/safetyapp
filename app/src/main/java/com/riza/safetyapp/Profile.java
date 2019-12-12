@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.StrictMode;
@@ -56,12 +57,14 @@ public class Profile extends AppCompatActivity {
         SharedPreferences preferences = Profile.this.getSharedPreferences("Safetyapp", MODE_PRIVATE);
         final String email = preferences.getString("email", "");
 
-        fetchUser(email);
+       fetchUser(email);
 
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                updateUser(email);
+//                updateUser(email);
+                Intent intent = new Intent(Profile.this, EditProfile.class);
+                startActivity(intent);
             }
         });
 
@@ -136,68 +139,6 @@ public class Profile extends AppCompatActivity {
             e.printStackTrace();
         }
 
-    }
-
-
-    private void updateUser(final String email) {
-        try {
-            StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
-            StrictMode.setThreadPolicy(policy);
-
-            OkHttpClient client = new OkHttpClient();
-
-            HttpUrl.Builder urlBuilder = HttpUrl.parse(url).newBuilder();
-            urlBuilder.addQueryParameter("email", email);
-            urlBuilder.addQueryParameter("phone", phone_text.getText().toString().trim());
-            urlBuilder.addQueryParameter("name", name_txt.getText().toString().trim());
-
-
-            String url = urlBuilder.build().toString();
-
-            Request request = new Request.Builder()
-                    .url(url)
-                    .build();
-
-            client.newCall(request).enqueue(new Callback() {
-                @Override
-                public void onFailure(Call call, IOException e) {
-                    e.printStackTrace();
-                }
-
-                @Override
-                public void onResponse(Call call, final Response response) throws IOException {
-
-                    Profile.this.runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-
-                            try {
-                                //txtInfo.setText(response.body().string());
-
-                                try {
-                                    String data = response.body().string();
-
-                                    Toast.makeText(Profile.this, "Info updated", Toast.LENGTH_SHORT).show();
-                                    fetchUser(email);
-
-                                } catch (Exception e) {
-                                    e.printStackTrace();
-                                }
-
-
-                            } catch (Exception e) {
-                                e.printStackTrace();
-                            }
-
-                        }
-                    });
-                }
-
-                ;
-            });
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
 
     }
 }

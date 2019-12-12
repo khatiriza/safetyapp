@@ -17,7 +17,7 @@ public class EditFavourite extends AppCompatActivity {
 
 
     EditText FirstNum, SecondNum, ThirdNum, FourthNum;
-    Button btnSave;
+    Button btnSave,btnSelect;
     String FirstNumber = "";
     String SecondNumber = "";
     String ThirdNumber = "";
@@ -33,6 +33,8 @@ public class EditFavourite extends AppCompatActivity {
         ThirdNum = findViewById(R.id.thirdNum);
         FourthNum = findViewById(R.id.fourNum);
         btnSave = findViewById(R.id.btnAdd);
+
+
 
         boolean isEdit = getIntent().getBooleanExtra("isEdit", false);
         if(isEdit) {

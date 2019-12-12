@@ -10,6 +10,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.telephony.SmsManager;
 import android.util.Log;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.animation.Animation;
@@ -73,6 +74,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
         mDrawerLayout = findViewById(R.id.drawer);
         mToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.open, R.string.close);
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
@@ -250,6 +252,9 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 //        loadFragment(HomeActivity.newInstance());
 
     }
+
+
+
 
 
 
@@ -434,8 +439,8 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         }
         try {
             SmsManager smsManager = SmsManager.getDefault();
-            msg = msg + "My Location is -latitude: " + latitude + " longitude: " + longitude;
-//            smsManager.sendTextMessage(phoneNo, null, msg, null, null);
+            msg = msg + "My Location is https://maps.google.com/maps?saddr=" + latitude + "," + longitude;
+            smsManager.sendTextMessage(phoneNo, null, msg, null, null);
             Toast.makeText(getApplicationContext(), "msg: " + msg, Toast.LENGTH_LONG).show();
             if (latitude == 0.0) {
                 Toast.makeText(getApplicationContext(), "Currently gps has not found your location....", Toast.LENGTH_LONG).show();
@@ -457,4 +462,5 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     public void onMapReady(GoogleMap googleMap) {
         fetchAndShowLocation(googleMap);
     }
+
 }
