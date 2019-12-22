@@ -5,17 +5,24 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.location.Location;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.telephony.SmsManager;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
+import android.widget.ListView;
 import android.widget.Toast;
+import android.widget.Toolbar;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
@@ -25,6 +32,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdateFactory;
@@ -37,6 +45,8 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity implements OnMapReadyCallback {
 
 
@@ -48,6 +58,10 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     public static final int MY_PERMISSIONS_REQUEST_LOCATION = 99;
     public static final int MY_PERMISSIONS_REQUEST_SEND_SMS = 97;
     private static final String TAG = "MainActivity";
+
+
+
+
 
     double longitude = 0;
     double latitude = 0;
@@ -69,6 +83,12 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     private String ambulanceNum="102";
     private String firestationNum="101";
 
+    private MediaPlayer mp;
+
+
+
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,10 +99,19 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         mToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.open, R.string.close);
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         mDrawerLayout.addDrawerListener(mToggle);
+
+
+
         mToggle.syncState();
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
         navigationView = findViewById(R.id.navigationView);
 
+        //siren sound
+//         final MediaPlayer mp=MediaPlayer.create(this,R.raw.siren);
+        mp =MediaPlayer.create(this,R.raw.siren);
+
+        //Get contact numbers from shared preferences
         SharedPreferences preferences = getSharedPreferences("Safetyapp", MODE_PRIVATE);
         final String FirstNumber = preferences.getString("firstNum", "");
         final String SecondNumber = preferences.getString("secondNum", "");
@@ -198,10 +227,28 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             }
         });
 
+        mToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.open,
+                R.string.close) {
+//            public void onDrawerClosed(View view) {
+//                fab_call.setVisibility(View.VISIBLE);
+//            }
+//
+//            public void onDrawerOpened(View drawerView) {
+//                // Hide/Disable the FAB
+//                fab_call.setVisibility(View.INVISIBLE);
+//
+//            }
+
+            @Override
+            public void onDrawerSlide(View drawerView, float offset){
+                fab_call.setAlpha(offset);
+            }
+        };
 
 
 
 
+        // navigation menu lists
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
@@ -223,6 +270,8 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
                         Intent phoneIntent=new Intent(MainActivity.this,Phone.class);
                         startActivity(phoneIntent);
                         break;
+
+
                     case R.id.navigation_logout:
                         Toast.makeText(MainActivity.this, "logout", Toast.LENGTH_SHORT).show();
                         SharedPreferences.Editor editor=MainActivity.this.getSharedPreferences("Safety app",MODE_PRIVATE).edit();
@@ -242,15 +291,20 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         });
 
 
-//        BottomNavigationView navigation = findViewById(R.id.navigation);
-////        navigation.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
-//
-//
-        
 
-//        // opening home activity
-//        loadFragment(HomeActivity.newInstance());
+    }
 
+
+    static int i=0;
+    public boolean onKeyDown(int keyCode, KeyEvent event)
+    {
+        if(event.getKeyCode()== KeyEvent.KEYCODE_POWER){
+            i++;
+            if(i==2){
+                Toast.makeText(this, "Power ", Toast.LENGTH_SHORT).show();
+            }
+        }
+        return super.onKeyDown(keyCode, event);
     }
 
 
@@ -262,11 +316,47 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
 
+        switch (item.getItemId()){
+            //siren sound
+            case R.id.navigation_bell:
+                if (mp.isPlaying()) {
+                    mp.stop();
+                    mp = MediaPlayer.create(this,R.raw.siren);
+                }
+                else {
+                mp.start();
+                }
+
+        }
+
         if (mToggle.onOptionsItemSelected(item))
             return true;
 
         return super.onOptionsItemSelected(item);
+
+
+
+
     }
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.menu, menu);
+        return true;
+    }
+
+
+
+//    @Override
+//    public boolean onKeyDown(int keyCode, KeyEvent event)
+//    {
+//
+//        Log.e("KeyCode", "KeyCode:" + keyCode);
+//        Log.e("KeyEvent", "KeyEvent" + event);
+//
+//        return true;
+//
+//    }
+
 
 
     @Override
@@ -426,6 +516,8 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         }
     }
 
+
+    //message sending to favourite contact numbers
     public void sendSMS(String phoneNo, String msg) {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
             // TODO: Consider calling
@@ -438,9 +530,11 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             checkSMSPermission();
         }
         try {
+            StringBuffer smsBody = new StringBuffer();
+            smsBody.append("http://maps.google.com?q=");
             SmsManager smsManager = SmsManager.getDefault();
-            msg = msg + "My Location is https://maps.google.com/maps?saddr=" + latitude + "," + longitude;
-            smsManager.sendTextMessage(phoneNo, null, msg, null, null);
+            msg = msg + "My Location is"+ smsBody + latitude + "," + longitude;
+//            smsManager.sendTextMessage(phoneNo, null, msg, null, null);
             Toast.makeText(getApplicationContext(), "msg: " + msg, Toast.LENGTH_LONG).show();
             if (latitude == 0.0) {
                 Toast.makeText(getApplicationContext(), "Currently gps has not found your location....", Toast.LENGTH_LONG).show();
@@ -449,8 +543,6 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         else {
             Toast.makeText(getApplicationContext(), "GPS is currently off...", Toast.LENGTH_LONG).show();
         }
-        //message sending
-
 
         } catch (Exception ex) {
             Toast.makeText(getApplicationContext(), ex.getMessage().toString(), Toast.LENGTH_LONG).show();
@@ -458,9 +550,12 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         }
     }
 
+
+
+
+
     @Override
     public void onMapReady(GoogleMap googleMap) {
         fetchAndShowLocation(googleMap);
     }
-
 }

@@ -14,7 +14,7 @@ import android.widget.TextView;
 public class Favourite extends AppCompatActivity {
 
     private TextView FirstContact, SecondContact,ThirdContact, FourthContact,FavTv;
-    private Button favBtn,addFavBtn;
+    private Button favBtn,addFavBtn,choose_contact;
     private RelativeLayout noFabRL;
     private LinearLayout favLL;
     String FirstNum;
@@ -60,6 +60,14 @@ public class Favourite extends AppCompatActivity {
 
             }
         });
+//        choose_contact.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+////                Intent intent=new Intent(Favourite.this, )
+//            }
+//        });
+
+
 
 
     }
@@ -91,5 +99,11 @@ public class Favourite extends AppCompatActivity {
 
 
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        fetchFavContacts();
     }
 }
