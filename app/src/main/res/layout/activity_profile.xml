@@ -24,11 +24,24 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:hint="Username"
+        android:drawableLeft="@drawable/ic_person"
         android:layout_marginTop="20dp"
         android:background="@drawable/et_styles"
         android:padding="10dp"
         android:inputType="text"
          />
+    <TextView
+        android:id="@+id/address_txt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:hint="Address"
+        android:layout_marginTop="20dp"
+        android:drawableLeft="@drawable/ic_address"
+        android:background="@drawable/et_styles"
+        android:padding="10dp"
+        android:inputType="text"
+        />
 
     <TextView
         android:id="@+id/phone_txt"
@@ -36,6 +49,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:hint="Number"
+        android:drawableLeft="@drawable/ic_phone"
         android:layout_marginTop="20dp"
         android:background="@drawable/et_styles"
         android:padding="10dp"
@@ -50,6 +64,7 @@
         android:background="@drawable/et_styles"
         android:padding="10dp"
         android:gravity="center"
+        android:drawableLeft="@drawable/ic_email"
         android:hint="Email"
         android:inputType="textEmailAddress"
          />

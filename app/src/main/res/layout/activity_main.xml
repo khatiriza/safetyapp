@@ -23,14 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" >
 
-
-
-
         </fragment>
-
-
-
-
 
 
     </RelativeLayout>
@@ -57,6 +50,8 @@
 
     </androidx.drawerlayout.widget.DrawerLayout>
 
+
+
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/sos_btn"
         android:layout_width="wrap_content"
@@ -71,6 +66,12 @@
         android:layout_alignParentEnd="true"
         app:layout_constraintVertical_bias="0.176"></com.google.android.material.floatingactionbutton.FloatingActionButton>
 
+
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+         >
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_call"
         android:layout_width="wrap_content"
@@ -150,7 +151,7 @@
     </com.google.android.material.floatingactionbutton.FloatingActionButton>
 
 
-
+</FrameLayout>
 
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

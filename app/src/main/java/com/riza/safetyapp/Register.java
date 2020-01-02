@@ -25,7 +25,7 @@ public class Register extends AppCompatActivity {
     private EditText email;
     private EditText mobileNumber;
     private EditText password;
-    private EditText conformPassword;
+    private EditText address;
     private Button loginBtn;
     private static String url_Register = "https://vexing-bricks.000webhostapp.com/register_user.php";
 
@@ -41,6 +41,7 @@ public class Register extends AppCompatActivity {
         email = findViewById(R.id.email);
         mobileNumber = findViewById(R.id.mobileNumber);
         password = findViewById(R.id.password);
+        address=findViewById(R.id.address);
 
         registerBtn = findViewById(R.id.registerBtn);
         registerBtn.setOnClickListener(new View.OnClickListener() {
@@ -50,6 +51,7 @@ public class Register extends AppCompatActivity {
                 String Email = email.getText().toString().trim();
                 String Password = password.getText().toString().trim();
                 String Mobile = mobileNumber.getText().toString().trim();
+                String Address = address.getText().toString().trim();
 
 
                 //Internet Connection class is online or not
@@ -58,6 +60,11 @@ public class Register extends AppCompatActivity {
                     if (Name.length() == 0){
                         name.setError("Enter your name");
                         return;
+                    }
+                    else if (address.length()==0){
+                        password.setError("Enter your address");
+                        return;
+
                     }
                     else if (Mobile.length()==0){
                         mobileNumber.setError("Enter your email");
@@ -69,8 +76,9 @@ public class Register extends AppCompatActivity {
 
                     }
 
+
                     else{
-                        new RegisterUser().execute(Name, Email, Mobile, Password);
+                        new RegisterUser().execute(Name, Address,Email, Mobile, Password);
                     }} else{
                     Toast.makeText(Register.this, "No Internet connection", Toast.LENGTH_SHORT).show();
                 }
@@ -98,11 +106,13 @@ public class Register extends AppCompatActivity {
         @Override
         protected String doInBackground(String... strings) {
             String Name = strings[0];
-            String Email = strings[1];
-            String Phone = strings[2];
-            String Password = strings[3];
+            String Address = strings[1];
+            String Email = strings[2];
+            String Phone = strings[3];
+            String Password = strings[4];
 
             String finalURL = url_Register + "?user_name=" + Name +
+                    "&user_address=" + Address +
                     "&user_id=" + Email +
                     "&user_phone=" + Phone +
                     "&user_password=" + Password;

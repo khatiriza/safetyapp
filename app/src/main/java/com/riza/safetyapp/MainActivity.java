@@ -11,8 +11,10 @@ import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.ContactsContract;
+import android.provider.Settings;
 import android.telephony.SmsManager;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -40,6 +42,7 @@ import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -57,10 +60,8 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     private NavigationView navigationView;
     public static final int MY_PERMISSIONS_REQUEST_LOCATION = 99;
     public static final int MY_PERMISSIONS_REQUEST_SEND_SMS = 97;
+    public static final int  MY_PERMISSIONS_REQUEST_READ_CONTACTS = 98;
     private static final String TAG = "MainActivity";
-
-
-
 
 
     double longitude = 0;
@@ -97,8 +98,12 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
         mDrawerLayout = findViewById(R.id.drawer);
         mToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.open, R.string.close);
+
+
+
         mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         mDrawerLayout.addDrawerListener(mToggle);
+
 
 
 
@@ -128,7 +133,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         fab_call=(FloatingActionButton) findViewById(R.id.fab_call);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
+            public void onClick(View view) { mDrawerLayout.closeDrawer(Gravity.LEFT);
                 isRotate=ViewAnimation.rotateFab(view,!isRotate);
                 if(isRotate){
                    fab_police.setClickable(true);
@@ -158,6 +163,8 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
         });
 
         // fab buttons
+
+
 
         fab_police.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -295,6 +302,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
     }
 
 
+
     static int i=0;
     public boolean onKeyDown(int keyCode, KeyEvent event)
     {
@@ -338,6 +346,8 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
 
     }
+
+
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.menu, menu);
@@ -457,21 +467,70 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
 
                             // Setting the position for the marker
                             markerOptions.position(latLng);
-
                             // Setting the title for the marker.
                             // This will be displayed on taping the marker
                             markerOptions.title("You are currently here!");
+//                            googleMap.addMarker(new MarkerOptions()
+//                                    .position(new LatLng(latitude, longitude))
+//                                    .title("Your position")).showInfoWindow();
                             mMap.clear();
                             mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel));
                             mMap.addMarker(markerOptions);
+
+
                         } else {
                             Toast.makeText(getApplicationContext(), "Please enable location.", Toast.LENGTH_LONG).show();
-//                            openLocationSettings();
+                           openLocationSettings();
+
                         }
                     }
                 });
 
     }
+
+//    public boolean checkContactPermission{
+//        if (ContextCompat.checkSelfPermission(this,
+//                Manifest.permission.READ_CONTACTS)
+//                != PackageManager.PERMISSION_GRANTED) {
+//
+//// Should we show an explanation?
+//            if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+//                    Manifest.permission.READ_CONTACTS)) {
+//
+//                // Show an expanation to the user *asynchronously* -- don't block
+//                // this thread waiting for the user's response! After the user
+//                // sees the explanation, try again to request the permission.
+//
+//
+//                new AlertDialog.Builder(this)
+//                        .setTitle(R.string.)
+//                        .setMessage(R.string.text_sms_permission)
+//                        .setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
+//                            @Override
+//                            public void onClick(DialogInterface dialogInterface, int i) {
+//                                //Prompt the user once explanation has been shown
+//                                ActivityCompat.requestPermissions(MainActivity.this,
+//                                        new String[]{Manifest.permission.READ_CONTACTS},
+//                                        MY_PERMISSIONS_REQUEST_READ_CONTACTS);
+//
+//
+//                            }
+//                        })
+//                        .create()
+//                        .show();
+//
+//
+//            }else {
+//
+//
+//                ActivityCompat.requestPermissions(this,
+//                        new String[]{Manifest.permission.READ_CONTACTS},
+//                        MY_PERMISSIONS_REQUEST_READ_CONTACTS);
+//
+//            }
+//
+//        }
+//    }
 
 
     public boolean checkSMSPermission() {
@@ -515,6 +574,13 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             return true;
         }
     }
+    private void openLocationSettings() {
+        Intent intent = new Intent();
+        intent.setAction(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+        startActivity(intent);
+    }
+
+
 
 
     //message sending to favourite contact numbers
@@ -549,6 +615,7 @@ public class MainActivity extends AppCompatActivity implements OnMapReadyCallbac
             ex.printStackTrace();
         }
     }
+
 
 
 

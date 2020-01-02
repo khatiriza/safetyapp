@@ -33,7 +33,7 @@ import okhttp3.Response;
 
 
 public class Profile extends AppCompatActivity {
-    private TextView name_txt, phone_text, email_txt;
+    private TextView name_txt, phone_text,address_txt ,email_txt;
     private ImageView imageView3;
     private Button button;
     private static String url = "https://vexing-bricks.000webhostapp.com/read_user.php";
@@ -52,6 +52,7 @@ public class Profile extends AppCompatActivity {
         imageView3 = findViewById(R.id.imageView3);
         phone_text = findViewById(R.id.phone_txt);
         email_txt = findViewById(R.id.email_txt);
+        address_txt=findViewById(R.id.address_txt);
         button = findViewById(R.id.button);
 
         SharedPreferences preferences = Profile.this.getSharedPreferences("Safetyapp", MODE_PRIVATE);
@@ -64,6 +65,10 @@ public class Profile extends AppCompatActivity {
             public void onClick(View v) {
 //                updateUser(email);
                 Intent intent = new Intent(Profile.this, EditProfile.class);
+                intent.putExtra("name",name_txt.getText().toString());
+                intent.putExtra("address",address_txt.getText().toString());
+                intent.putExtra("email",email_txt.getText().toString());
+                intent.putExtra("phone",phone_text.getText().toString());
                 startActivity(intent);
             }
         });
@@ -111,10 +116,12 @@ public class Profile extends AppCompatActivity {
                                     jsonObject = jsonArray.getJSONObject(0);
 
                                     String name = jsonObject.getString("name");
+                                    String address = jsonObject.getString("address");
                                     String email = jsonObject.getString("email");
                                     String phone = jsonObject.getString("phone");
 
                                     name_txt.setText(name);
+                                    address_txt.setText(address);
                                     email_txt.setText(email);
                                     phone_text.setText(phone);
 

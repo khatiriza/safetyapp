@@ -19,16 +19,21 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".ContactListActivity"></activity>
+        <activity android:name=".ContactListActivity"
+            android:parentActivityName=".EditFavourite"/>
         <activity
             android:name=".Favourite"
-            android:parentActivityName=".HomeActivity"></activity>
+            android:parentActivityName=".MainActivity" />
         <activity
             android:name=".EditFavourite"
-            android:parentActivityName=".HomeActivity"></activity>
-        <activity android:name=".Profile" />
+            android:parentActivityName=".Favourite" />
+        <activity android:name=".Profile"
+            android:parentActivityName=".MainActivity"/>
         <activity android:name=".HomeActivity" />
-        <activity android:name=".Phone" />
+        <activity android:name=".Phone"
+            android:parentActivityName=".MainActivity"/>
+        <activity android:name=".EditProfile"
+            android:parentActivityName=".Profile"/>
         <activity
             android:name=".Register"
             android:parentActivityName=".MainActivity"

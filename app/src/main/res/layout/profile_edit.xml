@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="80dp"
+    android:layout_marginTop="100dp"
     tools:context=".EditProfile">
 
 
@@ -14,15 +14,29 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:gravity="center"
         app:srcCompat="@mipmap/ic_launcher_round" />
 
 
     <EditText
-        android:id="@+id/name_txt"
+        android:id="@+id/edtName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:hint="Username"
+        android:layout_marginTop="20dp"
+        android:drawableLeft="@drawable/ic_person"
+        android:background="@drawable/et_styles"
+        android:padding="10dp"
+        android:inputType="text"
+        />
+    <EditText
+        android:id="@+id/edtAddress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:drawableLeft="@drawable/ic_address"
+        android:gravity="center"
+        android:hint="Address"
         android:layout_marginTop="20dp"
         android:background="@drawable/et_styles"
         android:padding="10dp"
@@ -30,11 +44,12 @@
         />
 
     <EditText
-        android:id="@+id/phone_txt"
+        android:id="@+id/edtPhone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:hint="Number"
+        android:drawableLeft="@drawable/ic_phone"
         android:layout_marginTop="20dp"
         android:background="@drawable/et_styles"
         android:padding="10dp"
@@ -42,13 +57,14 @@
         />
 
     <EditText
-        android:id="@+id/email_txt"
+        android:id="@+id/edtEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:background="@drawable/et_styles"
         android:padding="10dp"
         android:gravity="center"
+        android:drawableLeft="@drawable/ic_email"
         android:hint="Email"
         android:inputType="textEmailAddress"
         />
